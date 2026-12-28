@@ -6,10 +6,15 @@ Every public CCTV we can legally show. One live wall.
 
 Watch thousands of public traffic / city CCTV cameras that governments publish for everyone:
 
-- **London** — TfL JamCams (~900 cameras, image + short video clip)
+- **United Kingdom** — London TfL JamCams (~900 cameras, image + short video clip)
+- **Canada** — Ontario 511 (~944 sites) + DriveBC British Columbia (~1,073 cameras)
+- **USA** — Caltrans California (Bay Area, LA, San Diego, Sacramento districts), City of Austin (~800 cameras), New York Times Square live video
 - **Finland** — Fintraffic / Digitraffic road weather cameras (~800 stations)
 - **Hong Kong** — Transport Department traffic CCTV (~1,000 cameras, refreshed about every 2 minutes)
-- **New York** — Times Square live video (original broadcasters' YouTube players)
+- **Singapore** — LTA traffic cameras via data.gov.sg
+- **India** — verified live video to start (see India note below)
+
+Public live cams exist in about 114–157 countries depending on the index; the goal is to expand pack by pack toward that, using only official public feeds.
 
 ## Features
 
@@ -29,12 +34,20 @@ WorldCCTV only shows cameras that public authorities or broadcasters publish for
 - London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights.
 - Finland: Fintraffic / Digitraffic, CC BY 4.0.
 - Hong Kong: Transport Department via DATA.GOV.HK.
-- New York video: original YouTube broadcasters (EarthCam / AE Signage).
+- Canada: Ontario 511 (Open Government Licence – Ontario), DriveBC (Open Government Licence – British Columbia).
+- USA: Caltrans CWWP2, City of Austin open data.
+- Singapore: LTA via data.gov.sg (Singapore Open Data Licence).
+- New York & India video: original YouTube broadcasters.
 
 ## Roadmap
 
-- Ontario 511 and NYC DOT packs (both need their free developer agreement/key first)
-- More open-data city networks — suggest one in Issues
+- More US states, Taiwan, Ireland, Iceland and other open-data countries
+- NYC DOT (needs its free developer agreement first)
+- Suggest a public network in Issues
+
+## India note
+
+India has very large CCTV networks, but very few **public** live feeds: indexes list only about 8–49 public cameras, and no national open live-camera API was found (Bengaluru's Safe City release is a still-image dataset, not a live feed). India therefore starts with verified public live video and will grow as official public feeds are found.
 
 ## Run locally
 
