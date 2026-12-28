@@ -39,9 +39,21 @@ select{flex:1;min-width:180px;padding:15px;border-radius:16px;border:1px solid #
 .player .meta{flex:1;min-width:0}.player .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player button{width:54px;height:54px;border-radius:50%;border:0;background:#30d158;color:#04150a;font-size:21px;cursor:pointer;flex:none}
 footer{max-width:1180px;margin:auto;padding:26px 18px 40px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
+
+@media(max-width:640px){
+.hero{padding:28px 14px 6px}.stats{gap:8px}.stat{min-width:calc(50% - 8px);flex:1;padding:12px}.stat b{font-size:21px}
+.nav{overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}.nav a{white-space:nowrap;padding:8px 12px}
+.top{padding:10px 12px}.logo{font-size:19px}
+.grid{grid-template-columns:1fr;padding:12px 14px 24px}
+.controls,.globeWrap,.stage{padding-left:14px;padding-right:14px}
+.searchRow{flex-direction:column}.search,select{width:100%}
+#globe{width:min(92vw,520px)}
+button,.chip{min-height:44px}
+}
+@media(min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a>
-<nav class="nav"><a href="./">📹 Cameras</a><a class="on" href="radio.html">📻 Radio</a><a href="tv.html">📺 TV</a></nav></header>
+<nav class="nav"><a href="./">📹 Cameras</a><a class="on" href="radio.html">📻 Radio</a><a href="tv.html">📺 TV</a><a href="flights.html">✈️ Flights</a><a href="weather.html">🌦️ Weather</a></nav></header>
 
 <section class="hero">
 <span class="pill">● Live radio · Every country we can reach · Free · No sign-up</span>

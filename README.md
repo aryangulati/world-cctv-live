@@ -1,6 +1,6 @@
 # ConnectWorld
 
-**See Earth live. Hear Earth live.** Three pages: 📹 Cameras (this page), 📻 [Radio](radio.html) and 📺 [TV](tv.html) — live radio stations from all over the world via the Radio Browser directory, streams playing directly from each station.
+**See Earth live. Hear Earth live.** Five pages: 📹 Cameras (this page), 📻 [Radio](radio.html), 📺 [TV](tv.html), ✈️ [Flights](flights.html) and 🌦️ [Weather](weather.html) — every page has the real-Earth globe and is responsive on phone/tablet/desktop — live radio stations from all over the world via the Radio Browser directory, streams playing directly from each station.
 
 **Live site:** https://aryangulati.github.io/world-cctv-live/
 
@@ -56,3 +56,7 @@ India has very large CCTV networks, but very few **public** live feeds: indexes 
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static server.
+
+- **TV globe**: channel dots mapped by country on the real Earth; tap a dot or Teleport to watch.
+- **Flights page** (`flights.html`): live ADS-B aircraft around 12 cities or your location via AvioADSB (CC BY-NC 4.0), plane dots on the globe, tap for flight details, ~30s refresh.
+- **Weather page** (`weather.html`): 40 world cities live on the globe coloured by temperature, search any city, hourly + 7-day forecast via Open-Meteo.

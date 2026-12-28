@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ConnectWorld Weather — Live Weather Around the World</title><meta name="description" content="Live weather for cities all over the world on a real Earth globe. Part of ConnectWorld.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23000'/><circle cx='50' cy='50' r='18' fill='%23ffd60a'/><circle cx='50' cy='50' r='7' fill='white'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:#050507;color:#f5f5f7}
+a{color:#2997ff}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:rgba(5,5,7,.82);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:21px;color:#f5f5f7;text-decoration:none}.logo i{display:inline-block;width:11px;height:11px;background:#ffd60a;border-radius:50%;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}.muted{color:#a1a1a6}.small{font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:600}.nav a.on{background:#f5f5f7;color:#000}
+.hero{max-width:1180px;margin:auto;padding:40px 18px 8px;text-align:center}
+h1{font-size:clamp(38px,8vw,76px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
+.pill{display:inline-block;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;color:#d6d6da;background:#ffffff0d}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.stat{background:#121217;border:1px solid #ffffff1c;border-radius:18px;padding:14px 18px;min-width:132px}.stat b{font-size:26px;display:block}
+.controls{max-width:1180px;margin:auto;padding:10px 18px}
+.searchRow{display:flex;gap:10px;flex-wrap:wrap}.search{flex:2;min-width:220px;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:17px;outline:none}
+select{flex:1;min-width:180px;padding:15px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}.chip.on{background:#f5f5f7;color:#000;font-weight:700}
+.grid{max-width:1180px;margin:auto;padding:14px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#121218;border:1px solid #ffffff1c;border-radius:20px;padding:16px}.card b{display:block;line-height:1.25}
+.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}.btn.primary{background:#f5f5f7;color:#000}
+footer{max-width:1180px;margin:auto;padding:26px 18px 50px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
+.globeWrap{max-width:1180px;margin:8px auto 18px;padding:0 18px}.globeBox{background:radial-gradient(600px 300px at 50% 0,rgba(0,140,255,.16),transparent),#121218;border:1px solid #ffffff22;border-radius:26px;padding:18px;text-align:center;overflow:hidden}
+#globe{width:min(88vw,520px);aspect-ratio:1;display:block;margin:0 auto;touch-action:none;cursor:grab}#globe:active{cursor:grabbing}
+.globeBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+
+@media(max-width:640px){
+.hero{padding:28px 14px 6px}.stats{gap:8px}.stat{min-width:calc(50% - 8px);flex:1;padding:12px}.stat b{font-size:21px}
+.nav{overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}.nav a{white-space:nowrap;padding:8px 12px}
+.top{padding:10px 12px}.logo{font-size:19px}
+.grid{grid-template-columns:1fr;padding:12px 14px 24px}
+.controls,.globeWrap,.stage{padding-left:14px;padding-right:14px}
+.searchRow{flex-direction:column}.search,select{width:100%}
+#globe{width:min(92vw,520px)}
+button,.chip{min-height:44px}
+}
+@media(min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+</style></head><body>
+<header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a><nav class="nav"><a class="" href="./">📹 Cameras</a><a class="" href="radio.html">📻 Radio</a><a class="" href="tv.html">📺 TV</a><a class="" href="flights.html">✈️ Flights</a><a class="on" href="weather.html">🌦️ Weather</a></nav></header>
+
+<section class="hero">
+<span class="pill">● Live weather · Every city · Free · No sign-up</span>
+<h1>Weather over Earth.<br><span style="background:linear-gradient(90deg,#fff,#ffd60a,#ff9f0a);-webkit-background-clip:text;color:transparent">Right now, everywhere.</span></h1>
+<p class="muted" style="font-size:19px;max-width:760px;margin:auto">Live temperature, conditions and 7-day forecast for any city on Earth. Tap a dot or search.</p>
+<div class="stats">
+<div class="stat"><b id="stHot">—</b><span class="muted small">hottest city</span></div>
+<div class="stat"><b id="stCold">—</b><span class="muted small">coldest city</span></div>
+<div class="stat"><b id="stCities">—</b><span class="muted small">cities mapped</span></div>
+<div class="stat"><b>$0</b><span class="muted small">free forever</span></div>
+</div>
+</section>
+<section class="globeWrap" aria-label="3D globe"><div class="globeBox">
+<h2 style="margin:4px 0;font-size:clamp(26px,5vw,40px)">🌍 Spin the Earth. Tap a city.</h2>
+<p class="muted small" style="margin:4px 0 8px">Real Earth, real day/night line. Dots are coloured by temperature — blue cold, red hot. Drag to spin · pinch or scroll to zoom · tap a dot for forecast.</p>
+<canvas id="globe"></canvas>
+<div id="globeLabel" class="small" style="min-height:20px">Loading dots…</div>
+<div class="globeBtns"><button class="chip on" onclick="teleportGlobe()">⚡ Teleport to a city</button><button class="chip" onclick="globeZoom(1.35)">＋ Zoom</button><button class="chip" onclick="globeZoom(0.74)">－ Zoom</button><button class="chip" onclick="globeReset()">Reset view</button></div>
+</div></section>
+
+
+<div class="controls">
+<div class="searchRow"><input class="search" id="q" placeholder="Search any city…  e.g. Toronto, Delhi, Tokyo, Reykjavik">
+<button class="btn primary" id="go">Search</button><button class="btn" id="nearMe">📍 Near me</button>
+<button class="btn" id="unit">°C / °F</button></div>
+<div class="small muted" id="status" style="margin-top:10px">Loading world weather…</div>
+<div class="card" id="detail" style="display:none;margin-top:12px"></div>
+</div>
+<main class="grid" id="grid"></main>
+<footer><b style="color:white">How this works</b><br>
+Weather data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (free, no key). Conditions update about every 15 minutes.<br><br>
+<a href="./">📹 Cameras</a> · <a href="radio.html">📻 Radio</a> · <a href="tv.html">📺 TV</a> · <a href="flights.html">✈️ Flights</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+const CITIES=[['Toronto',43.65,-79.38,'Canada'],['New York',40.71,-74,'USA'],['Los Angeles',34.05,-118.24,'USA'],['Vancouver',49.28,-123.12,'Canada'],['Mexico City',19.43,-99.13,'Mexico'],['São Paulo',-23.55,-46.63,'Brazil'],['Buenos Aires',-34.6,-58.38,'Argentina'],['London',51.5,-0.12,'UK'],['Paris',48.85,2.35,'France'],['Berlin',52.52,13.4,'Germany'],['Madrid',40.42,-3.7,'Spain'],['Rome',41.9,12.5,'Italy'],['Stockholm',59.33,18.07,'Sweden'],['Reykjavik',64.15,-21.94,'Iceland'],['Moscow',55.76,37.62,'Russia'],['Istanbul',41,28.97,'Türkiye'],['Cairo',30.04,31.24,'Egypt'],['Lagos',6.52,3.37,'Nigeria'],['Nairobi',-1.29,36.82,'Kenya'],['Johannesburg',-26.2,28.05,'South Africa'],['Dubai',25.2,55.27,'UAE'],['Karachi',24.86,67,'Pakistan'],['Delhi',28.61,77.21,'India'],['Mumbai',19.08,72.88,'India'],['Bengaluru',12.97,77.59,'India'],['Dhaka',23.81,90.41,'Bangladesh'],['Bangkok',13.76,100.5,'Thailand'],['Singapore',1.35,103.82,'Singapore'],['Jakarta',-6.2,106.85,'Indonesia'],['Hong Kong',22.32,114.17,'Hong Kong'],['Shanghai',31.23,121.47,'China'],['Beijing',39.9,116.4,'China'],['Seoul',37.57,126.98,'South Korea'],['Tokyo',35.68,139.69,'Japan'],['Sydney',-33.87,151.21,'Australia'],['Perth',-31.95,115.86,'Australia'],['Auckland',-36.85,174.76,'New Zealand'],['Honolulu',21.31,-157.86,'USA'],['Anchorage',61.22,-149.9,'USA'],['Yellowknife',62.45,-114.37,'Canada']];
+let cities=[],unit='C';
+const WMO={0:'☀️ Clear',1:'🌤️ Mostly clear',2:'⛅ Partly cloudy',3:'☁️ Overcast',45:'🌫️ Fog',48:'🌫️ Fog',51:'🌦️ Drizzle',53:'🌦️ Drizzle',55:'🌦️ Drizzle',56:'🌦️ Freezing drizzle',57:'🌦️ Freezing drizzle',61:'🌧️ Rain',63:'🌧️ Rain',65:'🌧️ Heavy rain',66:'🌧️ Freezing rain',67:'🌧️ Freezing rain',71:'🌨️ Snow',73:'🌨️ Snow',75:'❄️ Heavy snow',77:'🌨️ Snow grains',80:'🌦️ Showers',81:'🌦️ Showers',82:'⛈️ Violent showers',85:'🌨️ Snow showers',86:'🌨️ Snow showers',95:'⛈️ Thunderstorm',96:'⛈️ Thunderstorm + hail',99:'⛈️ Thunderstorm + hail'};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function T(c){return unit==='C'?Math.round(c)+'°C':Math.round(c*9/5+32)+'°F'}
+function tempColor(c){return c<0?'#64d2ff':c<10?'#30d158':c<20?'#ffd60a':c<30?'#ff9f0a':'#ff453a'}
+async function loadWorld(){
+  try{
+    let lats=CITIES.map(c=>c[1]).join(','),lons=CITIES.map(c=>c[2]).join(',');
+    let d=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,is_day&timezone=auto`)).json();
+    let arr=Array.isArray(d)?d:[d];
+    cities=CITIES.map((c,i)=>({name:c[0],lat:c[1],lon:c[2],country:c[3],
+      temp:arr[i]?.current?.temperature_2m,code:arr[i]?.current?.weather_code,isDay:arr[i]?.current?.is_day,
+      _color:tempColor(arr[i]?.current?.temperature_2m??15),_glow:'rgba(255,214,10,.28)'}));
+    G.pts=cities;
+    let sorted=[...cities].filter(c=>c.temp!=null).sort((a,b)=>b.temp-a.temp);
+    $('#stHot').textContent=sorted[0].name+' '+T(sorted[0].temp);
+    $('#stCold').textContent=sorted[sorted.length-1].name+' '+T(sorted[sorted.length-1].temp);
+    $('#stCities').textContent=cities.length;
+    $('#globeLabel').textContent=cities.length+' cities mapped · blue cold → red hot';
+    $('#status').textContent='Live now · tap a city card or globe dot for the full forecast';
+    render();
+  }catch(e){$('#status').textContent='Weather feed unreachable right now — reload.'}
+}
+function render(){
+  $('#grid').innerHTML=cities.map((c,i)=>`<article class="card" data-i="${i}" style="cursor:pointer">
+  <b style="font-size:19px">${esc(c.name)}</b><span class="muted small">${esc(c.country)}</span>
+  <div style="font-size:34px;font-weight:800;margin-top:6px;color:${tempColor(c.temp??15)}">${c.temp!=null?T(c.temp):'—'}</div>
+  <div class="small">${WMO[c.code]||''} ${c.isDay===0?'· 🌙 night':''}</div></article>`).join('');
+  document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>showCity(cities[+el.dataset.i]));
+}
+async function showCity(c){
+  if(!c)return;
+  flyTo(c.lat,c.lon);
+  let d=$('#detail');d.style.display='block';
+  d.innerHTML=`<b style="font-size:22px">${esc(c.name)}${c.country?', '+esc(c.country):''}</b><div class="muted">Loading forecast…</div>`;
+  d.scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{
+    let f=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`)).json();
+    let cur=f.current;
+    let hours=f.hourly.time.slice(0,24).map((t,i)=>`<div style="text-align:center;min-width:58px"><div class="muted small">${t.slice(11,16)}</div><div>${(WMO[f.hourly.weather_code[i]]||'').split(' ')[0]}</div><b>${T(f.hourly.temperature_2m[i])}</b></div>`).join('');
+    let days=f.daily.time.map((t,i)=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #ffffff14"><span>${new Date(t+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><span>${WMO[f.daily.weather_code[i]]||''}</span><b>${T(f.daily.temperature_2m_min[i])} – ${T(f.daily.temperature_2m_max[i])}</b></div>`).join('');
+    d.innerHTML=`<b style="font-size:24px">${esc(c.name)}${c.country?', '+esc(c.country):''}</b>
+    <div style="font-size:52px;font-weight:800;color:${tempColor(cur.temperature_2m)}">${T(cur.temperature_2m)}</div>
+    <div>${WMO[cur.weather_code]||''} · feels like ${T(cur.apparent_temperature)} · humidity ${cur.relative_humidity_2m}% · wind ${Math.round(cur.wind_speed_10m)} km/h</div>
+    <div class="muted small" style="margin-top:4px">${esc(f.timezone)} · updated ${esc(cur.time.replace('T',' '))}</div>
+    <h3 style="margin:16px 0 8px">Next 24 hours</h3><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">${hours}</div>
+    <h3 style="margin:16px 0 4px">7-day forecast</h3>${days}`;
+  }catch(e){d.innerHTML='<b>'+esc(c.name)+'</b><div class="muted">Forecast failed to load — try again.</div>'}
+}
+function onGlobeTap(c){$('#globeLabel').textContent='📍 '+c.name+' — '+(c.temp!=null?T(c.temp):'');showCity(c)}
+function teleportGlobe(){
+  if(!cities.length)return;
+  let c=cities[Math.floor(Math.random()*cities.length)];
+  document.querySelector('#globe').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#globeLabel').textContent='⚡ Teleporting to '+c.name+'…';
+  flyTo(c.lat,c.lon,()=>showCity(c));
+}
+async function search(){
+  let q=$('#q').value.trim();if(!q)return;
+  $('#status').textContent='Searching for '+q+'…';
+  try{
+    let d=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json')).json();
+    let r=d.results&&d.results[0];
+    if(!r){$('#status').textContent='City not found — check the spelling.';return}
+    $('#status').textContent='Found '+r.name+', '+(r.country||'');
+    showCity({name:r.name,lat:r.latitude,lon:r.longitude,country:r.country});
+  }catch(e){$('#status').textContent='Search failed — try again.'}
+}
+$('#go').onclick=search;
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('#unit').onclick=()=>{unit=unit==='C'?'F':'C';render();loadWorld()};
+$('#nearMe').onclick=()=>{
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(p=>showCity({name:'Your location',lat:p.coords.latitude,lon:p.coords.longitude,country:''}),
+  ()=>{$('#status').textContent='Location permission denied — search a city instead.'});
+};
+
+/* Real Earth globe */
+const LAND = [
+  [[-168,66],[-140,70],[-125,71],[-110,68],[-95,69],[-85,66],[-80,62],[-78,58],[-65,50],[-55,47],[-65,44],[-70,42],[-74,40],[-76,35],[-80,32],[-81,26],[-84,30],[-89,30],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-88,16],[-83,9],[-79,9],[-83,15],[-90,14],[-95,16],[-102,18],[-105,20],[-110,24],[-114,29],[-118,34],[-123,38],[-124,46],[-130,54],[-140,60],[-155,60],[-165,60]],
+  [[-58,64],[-45,60],[-32,68],[-22,70],[-25,76],[-45,80],[-60,76],[-55,70]],
+  [[-79,9],[-72,12],[-64,10],[-52,5],[-44,-3],[-35,-8],[-39,-13],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-62,-41],[-65,-45],[-67,-50],[-68,-55],[-71,-54],[-74,-50],[-73,-44],[-72,-37],[-70,-30],[-70,-20],[-75,-15],[-79,-8],[-80,-4],[-80,1],[-77,4]],
+  [[-17,15],[-10,31],[0,36],[10,37],[20,32],[30,31],[33,27],[35,24],[38,20],[40,15],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[39,-18],[36,-22],[33,-27],[28,-33],[20,-35],[17,-32],[15,-27],[12,-18],[13,-12],[9,-1],[9,4],[4,6],[-3,5],[-8,5],[-13,8],[-17,12]],
+  [[-9,43],[-9,37],[-2,37],[3,42],[7,44],[10,44],[12,46],[18,40],[19,42],[23,36],[26,38],[30,36],[36,36],[42,38],[48,30],[50,26],[55,24],[58,23],[60,25],[66,25],[72,20],[76,10],[77,8],[80,13],[84,19],[88,22],[92,21],[94,17],[97,16],[100,8],[103,2],[104,9],[107,12],[109,15],[106,20],[110,20],[114,22],[118,25],[122,28],[121,32],[122,37],[126,38],[129,33],[132,33],[135,35],[138,36],[140,40],[142,45],[140,48],[142,52],[150,55],[156,52],[160,55],[162,60],[170,66],[178,65],[170,70],[150,70],[130,72],[110,74],[95,76],[80,73],[66,69],[50,68],[40,67],[32,70],[20,70],[12,65],[5,60],[5,58],[0,52],[-2,50],[-5,48],[-2,44]],
+  [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51]],
+  [[130,31],[133,34],[137,35],[140,36],[141,40],[142,44],[140,42],[139,38],[135,34],[131,33]],
+  [[95,5],[100,0],[105,-6],[110,-7],[115,-8],[120,-9],[125,-9],[130,-8],[136,-2],[141,-3],[146,-6],[150,-9],[145,-8],[138,-7],[132,-4],[125,-1],[119,-1],[113,1],[107,6],[100,7]],
+  [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[132,-32],[136,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[149,-20],[146,-19],[143,-15],[142,-11],[142,-14],[140,-18],[136,-15],[135,-12],[132,-11],[130,-13],[126,-14],[122,-17],[118,-20],[114,-21]],
+  [[167,-46],[171,-44],[174,-41],[176,-38],[178,-37],[175,-37],[173,-39],[169,-43],[166,-46]],
+];
+/* Real Earth: NASA Blue Marble day + city-lights night, real terminator from UTC */
+let TEX={day:null,night:null,off:null,img:null,res:0};
+function loadTex(url,key){let im=new Image();im.crossOrigin='anonymous';
+im.onload=()=>{try{let c=document.createElement('canvas');c.width=2048;c.height=1024;
+let x=c.getContext('2d');x.drawImage(im,0,0,2048,1024);TEX[key]=x.getImageData(0,0,2048,1024).data}catch(e){}};
+im.src=url}
+loadTex('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg','day');
+loadTex('https://unpkg.com/three-globe/example/img/earth-night.jpg','night');
+function sunVec(){let now=new Date(),start=Date.UTC(now.getUTCFullYear(),0,0);
+let doy=(now-start)/864e5,decl=-23.44*Math.cos(2*Math.PI*(doy+10)/365)*Math.PI/180;
+let utc=now.getUTCHours()+now.getUTCMinutes()/60,lon=(12-utc)*15*Math.PI/180;
+return[Math.cos(decl)*Math.sin(lon),Math.sin(decl),Math.cos(decl)*Math.cos(lon)]}
+function drawEarth(ctx,cx,cy,rad,cy1,sy1,cx1,sx1){
+if(!TEX.day)return false;
+let res=Math.max(200,Math.min(440,Math.round(rad)));
+if(!TEX.off||TEX.res!==res){TEX.off=document.createElement('canvas');TEX.off.width=res;TEX.off.height=res;
+TEX.img=TEX.off.getContext('2d').createImageData(res,res);TEX.res=res}
+let out=TEX.img.data,day=TEX.day,night=TEX.night,sun=sunVec(),half=res/2;
+for(let py=0;py<res;py++){let vy=1-(py+0.5)/half;
+for(let px=0;px<res;px++){let vx=(px+0.5)/half-1,r2=vx*vx+vy*vy,o=(py*res+px)*4;
+if(r2>1){out[o+3]=0;continue}
+let vz=Math.sqrt(1-r2);
+let y=vy*cx1+vz*sx1,z1=-vy*sx1+vz*cx1;
+let x=vx*cy1-z1*sy1,z=vx*sy1+z1*cy1;
+let lat=Math.asin(Math.max(-1,Math.min(1,y))),lon=Math.atan2(x,z);
+let u=Math.floor(((lon+Math.PI)/(2*Math.PI))*2047),v=Math.floor(((Math.PI/2-lat)/Math.PI)*1023);
+let t=(v*2048+u)*4;
+let sd=x*sun[0]+y*sun[1]+z*sun[2];
+let mix=night?Math.max(0,Math.min(1,(sd+0.12)/0.24)):1;
+let limb=0.55+0.45*vz;
+for(let k=0;k<3;k++){let dv=day[t+k],nv=night?night[t+k]*1.15:dv*0.25;
+out[o+k]=Math.min(255,(nv+(dv-nv)*mix)*limb)}
+out[o+3]=255}}
+TEX.off.getContext('2d').putImageData(TEX.img,0,0);
+ctx.save();ctx.beginPath();ctx.arc(cx,cy,rad,0,7);ctx.clip();
+ctx.drawImage(TEX.off,cx-rad,cy-rad,rad*2,rad*2);
+let rim=ctx.createRadialGradient(cx,cy,rad*0.82,cx,cy,rad);
+rim.addColorStop(0,'rgba(90,180,255,0)');rim.addColorStop(0.92,'rgba(90,180,255,.10)');rim.addColorStop(1,'rgba(140,210,255,.45)');
+ctx.fillStyle=rim;ctx.fillRect(cx-rad,cy-rad,rad*2,rad*2);ctx.restore();
+return true}
+
+let G={rotY:-1.2,rotX:0.35,vel:0.0035,zoom:1,tz:1,fly:null,pts:[],screen:[],drag:false,moved:0};
+function isLand(lat,lon){if(lat<-63)return true;for(const poly of LAND){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)ins=!ins}if(ins)return true}return false}
+function globeZoom(f){G.tz=Math.max(1,Math.min(3,G.tz*f))}
+function globeReset(){G.tz=1;G.fly={y:-1.2,x:0.35}}
+function flyTo(lat,lon,done){let ty=-lon*Math.PI/180;while(ty-G.rotY>Math.PI)ty-=2*Math.PI;while(ty-G.rotY<-Math.PI)ty+=2*Math.PI;
+G.fly={y:ty,x:Math.max(-1,Math.min(1,lat*Math.PI/180)),done};G.tz=1.7}
+function initGlobe(){let cv=document.querySelector('#globe');if(!cv)return;let ctx=cv.getContext('2d');
+let dots=[],N=2400,GA=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){let y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=GA*i,x=Math.cos(th)*r,z=Math.sin(th)*r;
+dots.push([x,y,z,isLand(Math.asin(y)*180/Math.PI,Math.atan2(x,z)*180/Math.PI)])}
+let pointers=new Map(),pinch=0,lastX=0,lastY=0;
+cv.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);G.drag=true;G.moved=0;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);
+if(pointers.size===2){let[a,b]=[...pointers.values()];let d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)globeZoom(d/pinch);pinch=d;G.moved=99;return}
+if(G.drag){let dx=e.clientX-lastX,dy=e.clientY-lastY;G.moved+=Math.abs(dx)+Math.abs(dy);G.rotY+=dx*0.008;G.rotX=Math.max(-1.1,Math.min(1.1,G.rotX+dy*0.005));G.vel=dx*0.0006;G.fly=null;lastX=e.clientX;lastY=e.clientY}});
+let end=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=0;
+if(G.drag&&G.moved<6){let r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*(cv.width/r.width),my=(e.clientY-r.top)*(cv.height/r.height);
+let best=null,bd=28*(window.devicePixelRatio||1);for(let p of G.screen){let d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=p[2]}}
+if(best&&typeof onGlobeTap==='function')onGlobeTap(best)}
+G.drag=false};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();globeZoom(e.deltaY<0?1.12:0.89)},{passive:false});
+function frame(now){let size=cv.clientWidth||320,dpr=Math.min(2,devicePixelRatio||1);
+if(cv.width!==Math.round(size*dpr)){cv.width=size*dpr;cv.height=size*dpr}
+let R=size*0.42*dpr,cx=cv.width/2,cy=cv.height/2;
+G.zoom+=(G.tz-G.zoom)*0.08;
+if(G.fly){G.rotY+=(G.fly.y-G.rotY)*0.045;G.rotX+=(G.fly.x-G.rotX)*0.045;
+if(Math.abs(G.fly.y-G.rotY)<0.01&&Math.abs(G.fly.x-G.rotX)<0.01){let d=G.fly.done;G.fly=null;if(d)d()}}
+else if(!G.drag){G.rotY+=G.vel/G.zoom;G.vel+=(0.0035-G.vel)*0.01}
+ctx.clearRect(0,0,cv.width,cv.height);
+let glow=ctx.createRadialGradient(cx,cy,R*0.2,cx,cy,R*1.3);glow.addColorStop(0,'rgba(255,214,10,.30)');glow.addColorStop(0.75,'rgba(0,212,255,.10)');glow.addColorStop(1,'rgba(0,212,255,0)');
+ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*G.zoom*1.3,0,7);ctx.fill();
+let cy1=Math.cos(G.rotY),sy1=Math.sin(G.rotY),cx1=Math.cos(G.rotX),sx1=Math.sin(G.rotX);
+let textured=drawEarth(ctx,cx,cy,R*G.zoom,cy1,sy1,cx1,sx1);
+if(textured){ctx.strokeStyle='rgba(140,210,255,.65)';ctx.lineWidth=1.2*dpr;ctx.beginPath();ctx.arc(cx,cy,R*G.zoom,0,7);ctx.stroke()}
+else{ctx.fillStyle='#0a1f42';ctx.beginPath();ctx.arc(cx,cy,R*G.zoom,0,7);ctx.fill();
+for(let[x,y,z,land]of dots){let x1=x*cy1+z*sy1,z1=-x*sy1+z*cy1,y2=y*cx1-z1*sx1,z2=y*sx1+z1*cx1;if(z2<0.02)continue;
+ctx.fillStyle=land?`rgba(46,230,168,${0.25+z2*0.75})`:`rgba(0,150,255,${0.05+z2*0.22})`;
+ctx.beginPath();ctx.arc(cx+x1*R*G.zoom,cy-y2*R*G.zoom,(land?0.9+z2*1.5:0.6+z2*0.9)*dpr*Math.sqrt(G.zoom),0,7);ctx.fill()}}
+let proj=(lat,lon)=>{let la=lat*Math.PI/180,lo=lon*Math.PI/180;
+let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+let x1=x*cy1+z*sy1,z1=-x*sy1+z*cy1,y2=y*cx1-z1*sx1,z2=y*sx1+z1*cx1;
+return[cx+x1*R*G.zoom,cy-y2*R*G.zoom,z2]};
+G.screen=[];
+for(let s of G.pts){let lat=s.lat??s.geo_lat,lon=s.lon??s.geo_long;if(!isFinite(lat)||!isFinite(lon))continue;
+let[x,y,z]=proj(lat,lon);if(z<0.08)continue;G.screen.push([x,y,s]);
+let pulse=1+Math.sin(now/450+lat)*0.3;
+ctx.fillStyle=s._glow||'rgba(255,214,10,.30)';ctx.beginPath();ctx.arc(x,y,5*pulse*dpr,0,7);ctx.fill();
+ctx.fillStyle=s._color||'#ffd60a';ctx.beginPath();ctx.arc(x,y,1.9*dpr,0,7);ctx.fill()}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+initGlobe();loadWorld();
+</script></body></html>
