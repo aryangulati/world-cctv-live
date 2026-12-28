@@ -236,7 +236,7 @@ async function llmJudge(q,facts){
   let prompt=`You are the Judge in a weather agent app. Answer the user's question in 2-4 short, friendly sentences using ONLY these live weather facts. Give a clear verdict first. Use ${MEM.unit==='C'?'Celsius':'Fahrenheit'} (convert if needed). Do not invent data.\nFacts: ${facts}\nQuestion: ${q}`;
   let ctrl=new AbortController();let timer=setTimeout(()=>ctrl.abort(),20000);
   try{
-    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai',{signal:ctrl.signal});
+    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-fast',{signal:ctrl.signal});
     if(!r.ok)throw 0;
     let t=(await r.text()).trim();
     if(t.length<10||t.length>1200)throw 0;
