@@ -1,4 +1,6 @@
-# WorldCCTV Live
+# ConnectWorld
+
+**See Earth live. Hear Earth live.** Two pages: 📹 Cameras (this page) and 📻 [Radio](radio.html) — live radio stations from all over the world via the Radio Browser directory, streams playing directly from each station.
 
 **Live site:** https://aryangulati.github.io/world-cctv-live/
 
@@ -12,6 +14,8 @@ Watch thousands of public traffic / city CCTV cameras that governments publish f
 - **Finland** — Fintraffic / Digitraffic road weather cameras (~800 stations)
 - **Hong Kong** — Transport Department traffic CCTV (~1,000 cameras, refreshed about every 2 minutes)
 - **Singapore** — LTA traffic cameras via data.gov.sg
+- **Australia** — Transport for NSW Live Traffic Cameras (253 cameras; list snapshot in `cameras-australia.json`, images live)
+- **Canada (Calgary)** — City of Calgary traffic cameras open data
 - **India** — verified live video to start (see India note below)
 
 Public live cams exist in about 114–157 countries depending on the index; the goal is to expand pack by pack toward that, using only official public feeds.

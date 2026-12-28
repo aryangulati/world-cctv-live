@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ConnectWorld Radio — Live Radio Stations From Every Country</title>
+<meta name="description" content="Listen to live radio stations from all over the world. Free, no sign-up. Part of ConnectWorld: see Earth live, hear Earth live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23000'/><circle cx='50' cy='50' r='18' fill='%2330d158'/><circle cx='50' cy='50' r='7' fill='white'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:#050507;color:#f5f5f7;padding-bottom:110px}
+a{color:#2997ff}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:rgba(5,5,7,.82);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:21px;color:#f5f5f7;text-decoration:none}.logo i{display:inline-block;width:11px;height:11px;background:#30d158;border-radius:50%;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}.muted{color:#a1a1a6}.small{font-size:13px}
+.nav{display:flex;gap:8px}.nav a{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:600}.nav a.on{background:#f5f5f7;color:#000}
+.hero{max-width:1180px;margin:auto;padding:44px 18px 10px;text-align:center}
+h1{font-size:clamp(40px,8vw,80px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
+.grad{background:linear-gradient(90deg,#fff,#7ee2a8,#2997ff);-webkit-background-clip:text;color:transparent}
+.pill{display:inline-block;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;color:#d6d6da;background:#ffffff0d}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.stat{background:#121217;border:1px solid #ffffff1c;border-radius:18px;padding:14px 18px;min-width:132px}.stat b{font-size:26px;display:block}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:44px;margin:8px 0}
+.eq span{width:7px;border-radius:4px;background:linear-gradient(#30d158,#2997ff);animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:8px}to{height:42px}}
+.controls{max-width:1180px;margin:auto;padding:8px 18px}
+.searchRow{display:flex;gap:10px;flex-wrap:wrap}.search{flex:2;min-width:220px;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:17px;outline:none}
+select{flex:1;min-width:180px;padding:15px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}.chip.on{background:#f5f5f7;color:#000;font-weight:700}
+.grid{max-width:1180px;margin:auto;padding:14px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:#121218;border:1px solid #ffffff1c;border-radius:20px;padding:16px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#ffffff44}.card.playing{border-color:#30d158}
+.card .top2{display:flex;gap:12px;align-items:center}.card img{width:52px;height:52px;border-radius:13px;object-fit:cover;background:#1c1c22}
+.card b{display:block;line-height:1.25}.tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;background:#ffffff14;border-radius:999px;padding:4px 8px;color:#d6d6da}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1;padding:11px;border-radius:11px;border:1px solid #ffffff26;background:#1d1d25;color:white;cursor:pointer;font-weight:700}
+.row .play{background:#30d158;border-color:#30d158;color:#04150a}
+.center{text-align:center;padding:10px 18px 44px}.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}.btn.primary{background:#f5f5f7;color:#000}
+.player{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(18,18,24,.94);backdrop-filter:blur(20px);border:1px solid #ffffff2e;border-radius:20px;padding:13px 16px;display:none;align-items:center;gap:14px;max-width:980px;margin:auto}
+.player.open{display:flex}.player img{width:52px;height:52px;border-radius:13px;object-fit:cover;background:#1c1c22}
+.player .meta{flex:1;min-width:0}.player .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player button{width:54px;height:54px;border-radius:50%;border:0;background:#30d158;color:#04150a;font-size:21px;cursor:pointer;flex:none}
+footer{max-width:1180px;margin:auto;padding:26px 18px 40px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
+</style></head><body>
+<header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a>
+<nav class="nav"><a href="./">📹 Cameras</a><a class="on" href="radio.html">📻 Radio</a></nav></header>
+
+<section class="hero">
+<span class="pill">● Live radio · Every country we can reach · Free · No sign-up</span>
+<h1>Hear Earth live.<br><span class="grad">Every station. One dial.</span></h1>
+<div class="eq" aria-hidden="true"><span></span><span style="animation-delay:.15s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.6s"></span><span style="animation-delay:.75s"></span><span style="animation-delay:.9s"></span></div>
+<p class="muted" style="font-size:19px;max-width:760px;margin:auto">Real radio stations streaming right now from all over the world — news in Delhi, jazz in Paris, pop in Tokyo, talk in Toronto. Pick a country, tap play.</p>
+<div class="stats">
+<div class="stat"><b id="stStations">—</b><span class="muted small">stations listed</span></div>
+<div class="stat"><b id="stCountries">—</b><span class="muted small">countries</span></div>
+<div class="stat"><b>24/7</b><span class="muted small">always on air</span></div>
+<div class="stat"><b>$0</b><span class="muted small">free forever</span></div>
+</div>
+<button class="btn primary" id="random">🎲 Surprise me — random station</button>
+</section>
+
+<div class="controls">
+<div class="searchRow">
+<input class="search" id="q" placeholder="Search a station, city or genre…  e.g. BBC, Bollywood, jazz, Toronto">
+<select id="country"><option value="">🌍 All countries</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="small muted" id="status">Loading stations from around the world…</div>
+</div>
+
+<main class="grid" id="grid"></main>
+<div class="center"><button class="btn primary" id="more">Load more stations</button></div>
+
+<footer>
+<b style="color:white">How this works</b><br>
+ConnectWorld Radio lists stations from the community-run <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a> directory. Audio streams play directly from each station's own server — this site does not host, record or rebroadcast any station. A station that is offline or blocks playback will say so; tap another.<br><br>
+<a href="./">📹 Back to ConnectWorld Cameras — the live Earth globe</a>
+</footer>
+
+<div class="player" id="player">
+<img id="pImg" alt="">
+<div class="meta"><b id="pName">—</b><span class="muted small" id="pMeta"></span></div>
+<button id="pToggle" aria-label="Play or pause">❚❚</button>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+const $=s=>document.querySelector(s);
+const API='https://de1.api.radio-browser.info/json';
+let stations=[],shown=60,genre='All',favs=new Set(JSON.parse(localStorage.getItem('cw_radio_favs')||'[]')),current=null;
+const GENRES=['All','Favourites','News','Pop','Rock','Jazz','Classical','Bollywood','Hip hop','Electronic','Talk','Sports','Oldies','Country','Latin','Chill'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function flag(cc){if(!cc||cc.length!==2)return'🌍';return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}
+function usable(s){return s&&s.lastcheckok===1&&/^https:\/\//.test(s.url_resolved||s.url||'')}
+async function fetchJSON(url){let r=await fetch(url,{headers:{'User-Agent':'ConnectWorld/1.0'}});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadCountries(){
+  try{let cs=await fetchJSON(API+'/countries?order=stationcount&reverse=true&hidebroken=true');
+  cs=cs.filter(c=>c.stationcount>0);
+  $('#stCountries').textContent=cs.length.toLocaleString();
+  $('#stStations').textContent=cs.reduce((a,c)=>a+c.stationcount,0).toLocaleString();
+  let sel=$('#country');
+  for(let c of cs){let o=document.createElement('option');o.value=c.name;o.textContent=flag(c.iso_3166_1)+' '+c.name+' ('+c.stationcount.toLocaleString()+')';sel.appendChild(o)}
+  }catch(e){}
+}
+async function loadStations(){
+  $('#status').textContent='Loading stations…';
+  let q=$('#q').value.trim(),country=$('#country').value;
+  let url;
+  if(q||country||genre!=='All'&&genre!=='Favourites'){
+    let p=new URLSearchParams({limit:300,hidebroken:'true',order:'votes',reverse:'true'});
+    if(q)p.set('name',q); if(country)p.set('country',country);
+    if(genre!=='All'&&genre!=='Favourites')p.set('tag',genre.toLowerCase());
+    url=API+'/stations/search?'+p;
+  }else url=API+'/stations/topvote/300?hidebroken=true';
+  try{
+    let d=await fetchJSON(url);
+    stations=d.filter(usable);
+    if(genre==='Favourites')stations=stations.filter(s=>favs.has(s.stationuuid));
+    shown=60;render();
+  }catch(e){$('#status').textContent='Radio directory is unreachable right now — check your connection and reload.'}
+}
+function chips(){$('#chips').innerHTML=GENRES.map(g=>`<button class="chip ${g===genre?'on':''}" data-g="${g}">${g}</button>`).join('');
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{genre=b.dataset.g;chips();loadStations()})}
+function render(){
+  let list=stations.slice(0,shown);
+  $('#status').textContent=stations.length.toLocaleString()+' stations found · showing '+list.length+' · tap play to listen live';
+  $('#grid').innerHTML=list.map(s=>`<article class="card ${current&&current.stationuuid===s.stationuuid?'playing':''}">
+    <div class="top2"><img loading="lazy" src="${esc(s.favicon)}" onerror="this.style.visibility='hidden'" alt="">
+    <div><b>${esc(s.name.trim())}</b><span class="muted small">${flag(s.countrycode)} ${esc(s.country)}${s.state?' · '+esc(s.state):''}</span></div></div>
+    <div class="tags">${(s.tags||'').split(',').filter(Boolean).slice(0,4).map(t=>`<span class="tag">${esc(t.trim())}</span>`).join('')}
+    ${s.language?`<span class="tag">🗣 ${esc(s.language.split(',')[0])}</span>`:''}${s.bitrate?`<span class="tag">${s.bitrate} kbps</span>`:''}</div>
+    <div class="row"><button class="play" data-play="${s.stationuuid}">▶ Play live</button>
+    <button data-fav="${s.stationuuid}">${favs.has(s.stationuuid)?'♥ Saved':'♡ Save'}</button></div></article>`).join('')
+    ||'<p class="muted">No stations match. Try another country or genre.</p>';
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(stations.find(s=>s.stationuuid===b.dataset.play)));
+  document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);
+    localStorage.setItem('cw_radio_favs',JSON.stringify([...favs]));render()});
+  $('#more').style.display=stations.length>shown?'':'none';
+}
+function play(s){
+  if(!s)return;current=s;
+  let a=$('#audio');a.src=s.url_resolved||s.url;
+  $('#player').classList.add('open');
+  $('#pName').textContent=s.name.trim();
+  $('#pMeta').textContent=flag(s.countrycode)+' '+s.country+(s.state?' · '+s.state:'')+' · connecting…';
+  $('#pImg').src=s.favicon||'';$('#pImg').style.visibility=s.favicon?'visible':'hidden';
+  $('#pToggle').textContent='❚❚';
+  a.play().then(()=>{$('#pMeta').textContent=flag(s.countrycode)+' '+s.country+(s.state?' · '+s.state:'')+' · 🔴 live'})
+   .catch(()=>{$('#pMeta').textContent='This station refused playback — try another one.';$('#pToggle').textContent='▶'});
+  render();
+  // tell Radio Browser it was clicked (their counting API)
+  fetch(API+'/url/'+s.stationuuid).catch(()=>{});
+}
+$('#pToggle').onclick=()=>{let a=$('#audio');if(!current)return;
+  if(a.paused){a.play().catch(()=>{});$('#pToggle').textContent='❚❚'}else{a.pause();$('#pToggle').textContent='▶'}};
+$('#audio').addEventListener('error',()=>{if(current)$('#pMeta').textContent='Stream dropped — tap play again or pick another station.'});
+$('#more').onclick=()=>{shown+=60;render()};
+let deb;$('#q').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(loadStations,450)});
+$('#country').addEventListener('change',loadStations);
+$('#random').onclick=async()=>{
+  $('#status').textContent='Spinning the dial…';
+  try{let d=await fetchJSON(API+'/stations/search?limit=100&hidebroken=true&order=random');
+  let ok=d.filter(usable);if(ok.length)play(ok[Math.floor(Math.random()*ok.length)]);
+  }catch(e){$('#status').textContent='Could not reach the radio directory — try again.'}
+};
+chips();loadCountries();loadStations();
+</script></body></html>
