@@ -59,4 +59,4 @@ Open `index.html` in a browser, or serve the folder with any static server.
 
 - **TV globe**: channel dots mapped by country on the real Earth; tap a dot or Teleport to watch.
 - **Flights page** (`flights.html`): live ADS-B aircraft around 12 cities or your location via AvioADSB (CC BY-NC 4.0), plane dots on the globe, tap for flight details, ~30s refresh.
-- **Weather page** (`weather.html`): 40 world cities live on the globe coloured by temperature, search any city, hourly + 7-day forecast via Open-Meteo.
+- **Weather Agent page** (`weather.html`): search millions of cities (Open-Meteo geocoding; only the searched city shows on the real-Earth globe), everything panel (current metrics, air quality, sunrise/sunset, 48h hourly, 16-day forecast), and a text agent — Finder Agent fetches live data, Memory Agent stores home/notes/units/history in browser localStorage, Judge LLM (free Pollinations, grounded in fetched facts) answers with a built-in rule judge fallback.

@@ -1,27 +1,42 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ConnectWorld Weather — Live Weather Around the World</title><meta name="description" content="Live weather for cities all over the world on a real Earth globe. Part of ConnectWorld.">
+<title>ConnectWorld Weather Agent — Ask Anything, Any City on Earth</title>
+<meta name="description" content="AI weather agent for millions of cities: search any place on Earth, get everything about its weather, and ask questions. Part of ConnectWorld.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23000'/><circle cx='50' cy='50' r='18' fill='%23ffd60a'/><circle cx='50' cy='50' r='7' fill='white'/></svg>">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:#050507;color:#f5f5f7}
-a{color:#2997ff}button,input,select{font:inherit}
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:rgba(5,5,7,.82);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+a{color:#2997ff}button,input{font:inherit}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(20px);background:rgba(5,5,7,.85);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .logo{font-weight:800;letter-spacing:-.03em;font-size:21px;color:#f5f5f7;text-decoration:none}.logo i{display:inline-block;width:11px;height:11px;background:#ffd60a;border-radius:50%;margin-right:8px;animation:p 1.4s infinite}
 @keyframes p{50%{opacity:.25}}.muted{color:#a1a1a6}.small{font-size:13px}
 .nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:600}.nav a.on{background:#f5f5f7;color:#000}
-.hero{max-width:1180px;margin:auto;padding:40px 18px 8px;text-align:center}
-h1{font-size:clamp(38px,8vw,76px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
+.hero{max-width:1180px;margin:auto;padding:36px 18px 6px;text-align:center}
+h1{font-size:clamp(36px,8vw,72px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
 .pill{display:inline-block;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;color:#d6d6da;background:#ffffff0d}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
-.stat{background:#121217;border:1px solid #ffffff1c;border-radius:18px;padding:14px 18px;min-width:132px}.stat b{font-size:26px;display:block}
-.controls{max-width:1180px;margin:auto;padding:10px 18px}
-.searchRow{display:flex;gap:10px;flex-wrap:wrap}.search{flex:2;min-width:220px;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:17px;outline:none}
-select{flex:1;min-width:180px;padding:15px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white}
-.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}.chip.on{background:#f5f5f7;color:#000;font-weight:700}
-.grid{max-width:1180px;margin:auto;padding:14px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:#121218;border:1px solid #ffffff1c;border-radius:20px;padding:16px}.card b{display:block;line-height:1.25}
-.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}.btn.primary{background:#f5f5f7;color:#000}
+.wrap{max-width:1180px;margin:auto;padding:10px 18px 30px}
+.searchBox{position:relative;max-width:760px;margin:14px auto 0}
+.search{width:100%;padding:17px 19px;border-radius:18px;border:1px solid #ffffff33;background:#15151b;color:white;font-size:18px;outline:none}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#17171f;border:1px solid #ffffff2a;border-radius:16px;overflow:hidden;z-index:25;display:none;text-align:left}
+.suggest button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff12;color:white;padding:13px 16px;cursor:pointer}
+.suggest button:hover{background:#ffffff14}
+.agents{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.agent{border:1px solid #ffffff22;background:#121218;border-radius:999px;padding:8px 14px;font-size:13px}
+.agent b{color:#ffd60a}
+.card{background:#121218;border:1px solid #ffffff1c;border-radius:22px;padding:18px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.metric{background:#ffffff0a;border:1px solid #ffffff14;border-radius:16px;padding:13px}.metric span{color:#a1a1a6;font-size:12px;display:block}.metric b{font-size:20px}
+.hourly{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.hour{text-align:center;min-width:62px;background:#ffffff08;border-radius:14px;padding:10px 4px}
+.day{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #ffffff14;flex-wrap:wrap}
+.chat{max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.msg{max-width:88%;padding:12px 15px;border-radius:18px;line-height:1.5;white-space:pre-wrap}
+.msg.user{align-self:flex-end;background:#0a84ff;color:white;border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-start;background:#1d1d26;border:1px solid #ffffff1c;border-bottom-left-radius:6px}
+.msg .who{font-size:11px;opacity:.75;display:block;margin-bottom:4px;font-weight:700;letter-spacing:.04em}
+.askRow{display:flex;gap:8px;margin-top:12px}.askRow input{flex:1;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:16px;outline:none;min-width:0}
+.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}.btn.primary{background:#ffd60a;border-color:#ffd60a;color:#1c1500}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}.chip{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}
 footer{max-width:1180px;margin:auto;padding:26px 18px 50px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
 .globeWrap{max-width:1180px;margin:8px auto 18px;padding:0 18px}.globeBox{background:radial-gradient(600px 300px at 50% 0,rgba(0,140,255,.16),transparent),#121218;border:1px solid #ffffff22;border-radius:26px;padding:18px;text-align:center;overflow:hidden}
 #globe{width:min(88vw,520px);aspect-ratio:1;display:block;margin:0 auto;touch-action:none;cursor:grab}#globe:active{cursor:grabbing}
@@ -33,126 +48,269 @@ footer{max-width:1180px;margin:auto;padding:26px 18px 50px;color:#a1a1a6;line-he
 .nav{overflow-x:auto;flex-wrap:nowrap;max-width:100%;padding-bottom:2px}.nav a{white-space:nowrap;padding:8px 12px}
 .top{padding:10px 12px}.logo{font-size:19px}
 .grid{grid-template-columns:1fr;padding:12px 14px 24px}
-.controls,.globeWrap,.stage{padding-left:14px;padding-right:14px}
+.controls,.globeWrap,.stage,.wrap{padding-left:14px;padding-right:14px}
 .searchRow{flex-direction:column}.search,select{width:100%}
 #globe{width:min(92vw,520px)}
 button,.chip{min-height:44px}
+.msg{max-width:94%}
 }
 @media(min-width:641px) and (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 
 </style></head><body>
-<header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a><nav class="nav"><a class="" href="./">📹 Cameras</a><a class="" href="radio.html">📻 Radio</a><a class="" href="tv.html">📺 TV</a><a class="" href="flights.html">✈️ Flights</a><a class="on" href="weather.html">🌦️ Weather</a></nav></header>
-
+<header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a><nav class="nav"><a href="./">📹 Cameras</a><a href="radio.html">📻 Radio</a><a href="tv.html">📺 TV</a><a href="flights.html">✈️ Flights</a><a class="on" href="weather.html">🌦️ Weather</a></nav></header>
 <section class="hero">
-<span class="pill">● Live weather · Every city · Free · No sign-up</span>
-<h1>Weather over Earth.<br><span style="background:linear-gradient(90deg,#fff,#ffd60a,#ff9f0a);-webkit-background-clip:text;color:transparent">Right now, everywhere.</span></h1>
-<p class="muted" style="font-size:19px;max-width:760px;margin:auto">Live temperature, conditions and 7-day forecast for any city on Earth. Tap a dot or search.</p>
-<div class="stats">
-<div class="stat"><b id="stHot">—</b><span class="muted small">hottest city</span></div>
-<div class="stat"><b id="stCold">—</b><span class="muted small">coldest city</span></div>
-<div class="stat"><b id="stCities">—</b><span class="muted small">cities mapped</span></div>
-<div class="stat"><b>$0</b><span class="muted small">free forever</span></div>
+<span class="pill">● Weather Agent · Millions of cities · Free · No sign-up</span>
+<h1>Ask the sky.<br><span style="background:linear-gradient(90deg,#fff,#ffd60a,#ff9f0a);-webkit-background-clip:text;color:transparent">Any city on Earth.</span></h1>
+<p class="muted" style="font-size:18px;max-width:780px;margin:auto">Search any of millions of cities and villages worldwide — only your searched city appears on the globe. Then ask the agent anything: umbrella? jacket? best day this week?</p>
+<div class="searchBox">
+<input class="search" id="q" placeholder="🔎 Search any city on Earth…  e.g. Ludhiana, Springfield, Reykjavik" autocomplete="off">
+<div class="suggest" id="suggest"></div>
 </div>
+<div class="agents">
+<span class="agent">🔎 <b>Finder Agent</b> finds city + live data</span>
+<span class="agent">🧠 <b>Memory Agent</b> remembers you, in your browser</span>
+<span class="agent">⚖️ <b>Judge LLM</b> weighs it and answers</span>
+</div>
+<div class="small muted" id="status" style="margin-top:8px">Search a city to begin — or ask the agent below.</div>
 </section>
 <section class="globeWrap" aria-label="3D globe"><div class="globeBox">
-<h2 style="margin:4px 0;font-size:clamp(26px,5vw,40px)">🌍 Spin the Earth. Tap a city.</h2>
-<p class="muted small" style="margin:4px 0 8px">Real Earth, real day/night line. Dots are coloured by temperature — blue cold, red hot. Drag to spin · pinch or scroll to zoom · tap a dot for forecast.</p>
+<h2 style="margin:4px 0;font-size:clamp(26px,5vw,40px)">🌍 Your city. On the real Earth.</h2>
+<p class="muted small" style="margin:4px 0 8px">Only the city you search is shown on the globe. Drag to spin · pinch or scroll to zoom · tap the dot for everything.</p>
 <canvas id="globe"></canvas>
-<div id="globeLabel" class="small" style="min-height:20px">Loading dots…</div>
-<div class="globeBtns"><button class="chip on" onclick="teleportGlobe()">⚡ Teleport to a city</button><button class="chip" onclick="globeZoom(1.35)">＋ Zoom</button><button class="chip" onclick="globeZoom(0.74)">－ Zoom</button><button class="chip" onclick="globeReset()">Reset view</button></div>
+<div id="globeLabel" class="small" style="min-height:20px">Search a city — only yours will appear here</div>
+<div class="globeBtns"><button class="chip on" onclick="teleportGlobe()">⚡ Teleport to my city</button><button class="chip" onclick="globeZoom(1.35)">＋ Zoom</button><button class="chip" onclick="globeZoom(0.74)">－ Zoom</button><button class="chip" onclick="globeReset()">Reset view</button></div>
 </div></section>
 
 
-<div class="controls">
-<div class="searchRow"><input class="search" id="q" placeholder="Search any city…  e.g. Toronto, Delhi, Tokyo, Reykjavik">
-<button class="btn primary" id="go">Search</button><button class="btn" id="nearMe">📍 Near me</button>
-<button class="btn" id="unit">°C / °F</button></div>
-<div class="small muted" id="status" style="margin-top:10px">Loading world weather…</div>
-<div class="card" id="detail" style="display:none;margin-top:12px"></div>
+<div class="wrap">
+<section class="card" id="everything" style="display:none"></section>
+
+<section class="card" aria-label="Weather agent chat">
+<h2 style="margin:2px 0 4px">🤖 Weather Agent</h2>
+<p class="muted small" style="margin:0 0 10px">Ask in plain words. Tell it things like “my home is Toronto” or “remember I hate rain” — Memory Agent stores that only in your browser. Your question + weather facts go to a free LLM judge; if it's busy, the built-in judge answers.</p>
+<div class="chat" id="chat"></div>
+<div class="chips" id="quick"></div>
+<div class="askRow"><input id="ask" placeholder="Ask…  e.g. Should I carry an umbrella in Delhi tomorrow?">
+<button class="btn primary" id="send">Ask</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn" id="showMemory">🧠 What do you remember?</button>
+<button class="btn" id="clearMemory">Forget everything</button>
+<button class="btn" id="unitBtn">°C / °F</button>
 </div>
-<main class="grid" id="grid"></main>
+<div class="small muted" id="memoryView" style="margin-top:10px"></div>
+</section>
+</div>
 <footer><b style="color:white">How this works</b><br>
-Weather data from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (free, no key). Conditions update about every 15 minutes.<br><br>
+City search uses the Open-Meteo geocoding index (GeoNames-based, millions of places worldwide) — the full list is searched on the server, so the page stays fast and only your chosen city is mapped. Weather + air quality from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Agent answers are judged by a free LLM (Pollinations) grounded only in the fetched facts, with a built-in rule judge as fallback. Memory lives in your browser's local storage — clear it anytime above.<br><br>
 <a href="./">📹 Cameras</a> · <a href="radio.html">📻 Radio</a> · <a href="tv.html">📺 TV</a> · <a href="flights.html">✈️ Flights</a></footer>
 <script>
 const $=s=>document.querySelector(s);
-const CITIES=[['Toronto',43.65,-79.38,'Canada'],['New York',40.71,-74,'USA'],['Los Angeles',34.05,-118.24,'USA'],['Vancouver',49.28,-123.12,'Canada'],['Mexico City',19.43,-99.13,'Mexico'],['São Paulo',-23.55,-46.63,'Brazil'],['Buenos Aires',-34.6,-58.38,'Argentina'],['London',51.5,-0.12,'UK'],['Paris',48.85,2.35,'France'],['Berlin',52.52,13.4,'Germany'],['Madrid',40.42,-3.7,'Spain'],['Rome',41.9,12.5,'Italy'],['Stockholm',59.33,18.07,'Sweden'],['Reykjavik',64.15,-21.94,'Iceland'],['Moscow',55.76,37.62,'Russia'],['Istanbul',41,28.97,'Türkiye'],['Cairo',30.04,31.24,'Egypt'],['Lagos',6.52,3.37,'Nigeria'],['Nairobi',-1.29,36.82,'Kenya'],['Johannesburg',-26.2,28.05,'South Africa'],['Dubai',25.2,55.27,'UAE'],['Karachi',24.86,67,'Pakistan'],['Delhi',28.61,77.21,'India'],['Mumbai',19.08,72.88,'India'],['Bengaluru',12.97,77.59,'India'],['Dhaka',23.81,90.41,'Bangladesh'],['Bangkok',13.76,100.5,'Thailand'],['Singapore',1.35,103.82,'Singapore'],['Jakarta',-6.2,106.85,'Indonesia'],['Hong Kong',22.32,114.17,'Hong Kong'],['Shanghai',31.23,121.47,'China'],['Beijing',39.9,116.4,'China'],['Seoul',37.57,126.98,'South Korea'],['Tokyo',35.68,139.69,'Japan'],['Sydney',-33.87,151.21,'Australia'],['Perth',-31.95,115.86,'Australia'],['Auckland',-36.85,174.76,'New Zealand'],['Honolulu',21.31,-157.86,'USA'],['Anchorage',61.22,-149.9,'USA'],['Yellowknife',62.45,-114.37,'Canada']];
-let cities=[],unit='C';
 const WMO={0:'☀️ Clear',1:'🌤️ Mostly clear',2:'⛅ Partly cloudy',3:'☁️ Overcast',45:'🌫️ Fog',48:'🌫️ Fog',51:'🌦️ Drizzle',53:'🌦️ Drizzle',55:'🌦️ Drizzle',56:'🌦️ Freezing drizzle',57:'🌦️ Freezing drizzle',61:'🌧️ Rain',63:'🌧️ Rain',65:'🌧️ Heavy rain',66:'🌧️ Freezing rain',67:'🌧️ Freezing rain',71:'🌨️ Snow',73:'🌨️ Snow',75:'❄️ Heavy snow',77:'🌨️ Snow grains',80:'🌦️ Showers',81:'🌦️ Showers',82:'⛈️ Violent showers',85:'🌨️ Snow showers',86:'🌨️ Snow showers',95:'⛈️ Thunderstorm',96:'⛈️ Thunderstorm + hail',99:'⛈️ Thunderstorm + hail'};
+let current=null,lastFacts=null;
+/* ---------- Memory Agent ---------- */
+let MEM=JSON.parse(localStorage.getItem('cw_weather_memory')||'{"home":null,"unit":"C","notes":[],"history":[],"lastCity":null}');
+function saveMem(){localStorage.setItem('cw_weather_memory',JSON.stringify(MEM))}
+function T(c){return c==null?'—':(MEM.unit==='C'?Math.round(c)+'°C':Math.round(c*9/5+32)+'°F')}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function T(c){return unit==='C'?Math.round(c)+'°C':Math.round(c*9/5+32)+'°F'}
-function tempColor(c){return c<0?'#64d2ff':c<10?'#30d158':c<20?'#ffd60a':c<30?'#ff9f0a':'#ff453a'}
-async function loadWorld(){
-  try{
-    let lats=CITIES.map(c=>c[1]).join(','),lons=CITIES.map(c=>c[2]).join(',');
-    let d=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,is_day&timezone=auto`)).json();
-    let arr=Array.isArray(d)?d:[d];
-    cities=CITIES.map((c,i)=>({name:c[0],lat:c[1],lon:c[2],country:c[3],
-      temp:arr[i]?.current?.temperature_2m,code:arr[i]?.current?.weather_code,isDay:arr[i]?.current?.is_day,
-      _color:tempColor(arr[i]?.current?.temperature_2m??15),_glow:'rgba(255,214,10,.28)'}));
-    G.pts=cities;
-    let sorted=[...cities].filter(c=>c.temp!=null).sort((a,b)=>b.temp-a.temp);
-    $('#stHot').textContent=sorted[0].name+' '+T(sorted[0].temp);
-    $('#stCold').textContent=sorted[sorted.length-1].name+' '+T(sorted[sorted.length-1].temp);
-    $('#stCities').textContent=cities.length;
-    $('#globeLabel').textContent=cities.length+' cities mapped · blue cold → red hot';
-    $('#status').textContent='Live now · tap a city card or globe dot for the full forecast';
-    render();
-  }catch(e){$('#status').textContent='Weather feed unreachable right now — reload.'}
+function flag(cc){if(!cc||cc.length!==2)return'🌍';return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}
+/* ---------- Finder Agent ---------- */
+async function finderSearch(name,count=8){
+  let d=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count='+count+'&language=en&format=json')).json();
+  return (d.results||[]).map(r=>({name:r.name,lat:r.latitude,lon:r.longitude,country:r.country||'',cc:r.country_code||'',admin:r.admin1||'',pop:r.population||0,tz:r.timezone||''}));
 }
-function render(){
-  $('#grid').innerHTML=cities.map((c,i)=>`<article class="card" data-i="${i}" style="cursor:pointer">
-  <b style="font-size:19px">${esc(c.name)}</b><span class="muted small">${esc(c.country)}</span>
-  <div style="font-size:34px;font-weight:800;margin-top:6px;color:${tempColor(c.temp??15)}">${c.temp!=null?T(c.temp):'—'}</div>
-  <div class="small">${WMO[c.code]||''} ${c.isDay===0?'· 🌙 night':''}</div></article>`).join('');
-  document.querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>showCity(cities[+el.dataset.i]));
+async function finderWeather(city){
+  let url=`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}`+
+  `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m`+
+  `&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,visibility,uv_index`+
+  `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max`+
+  `&timezone=auto&forecast_days=16`;
+  let [w,aq]=await Promise.all([
+    fetch(url).then(r=>r.json()),
+    fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${city.lat}&longitude=${city.lon}&current=us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide&timezone=auto`).then(r=>r.json()).catch(()=>null)
+  ]);
+  return {city,w,aq:aq&&aq.current?aq.current:null};
 }
-async function showCity(c){
-  if(!c)return;
-  flyTo(c.lat,c.lon);
-  let d=$('#detail');d.style.display='block';
-  d.innerHTML=`<b style="font-size:22px">${esc(c.name)}${c.country?', '+esc(c.country):''}</b><div class="muted">Loading forecast…</div>`;
-  d.scrollIntoView({behavior:'smooth',block:'nearest'});
-  try{
-    let f=await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`)).json();
-    let cur=f.current;
-    let hours=f.hourly.time.slice(0,24).map((t,i)=>`<div style="text-align:center;min-width:58px"><div class="muted small">${t.slice(11,16)}</div><div>${(WMO[f.hourly.weather_code[i]]||'').split(' ')[0]}</div><b>${T(f.hourly.temperature_2m[i])}</b></div>`).join('');
-    let days=f.daily.time.map((t,i)=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #ffffff14"><span>${new Date(t+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><span>${WMO[f.daily.weather_code[i]]||''}</span><b>${T(f.daily.temperature_2m_min[i])} – ${T(f.daily.temperature_2m_max[i])}</b></div>`).join('');
-    d.innerHTML=`<b style="font-size:24px">${esc(c.name)}${c.country?', '+esc(c.country):''}</b>
-    <div style="font-size:52px;font-weight:800;color:${tempColor(cur.temperature_2m)}">${T(cur.temperature_2m)}</div>
-    <div>${WMO[cur.weather_code]||''} · feels like ${T(cur.apparent_temperature)} · humidity ${cur.relative_humidity_2m}% · wind ${Math.round(cur.wind_speed_10m)} km/h</div>
-    <div class="muted small" style="margin-top:4px">${esc(f.timezone)} · updated ${esc(cur.time.replace('T',' '))}</div>
-    <h3 style="margin:16px 0 8px">Next 24 hours</h3><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px">${hours}</div>
-    <h3 style="margin:16px 0 4px">7-day forecast</h3>${days}`;
-  }catch(e){d.innerHTML='<b>'+esc(c.name)+'</b><div class="muted">Forecast failed to load — try again.</div>'}
+function compass(deg){return ['N','NE','E','SE','S','SW','W','NW'][Math.round((deg||0)/45)%8]}
+function factsText(f){
+  let c=f.w.current,d=f.w.daily;
+  let days=d.time.slice(0,7).map((t,i)=>`${t}: ${WMO[d.weather_code[i]]||''} ${Math.round(d.temperature_2m_min[i])}–${Math.round(d.temperature_2m_max[i])}°C, rain chance ${d.precipitation_probability_max[i]??'—'}%, precip ${d.precipitation_sum[i]}mm`).join('; ');
+  return `${f.city.name}, ${f.city.country} (${f.w.timezone}). Now ${c.temperature_2m}°C feels ${c.apparent_temperature}°C, ${WMO[c.weather_code]||''}, humidity ${c.relative_humidity_2m}%, wind ${c.wind_speed_10m} km/h gusts ${c.wind_gusts_10m}, cloud ${c.cloud_cover}%, pressure ${c.pressure_msl} hPa, precip ${c.precipitation}mm. `+
+  (f.aq?`Air: US AQI ${f.aq.us_aqi}, PM2.5 ${f.aq.pm2_5}. `:'')+`Next 7 days: ${days}. Sunrise ${d.sunrise[0].slice(11,16)}, sunset ${d.sunset[0].slice(11,16)}.`;
 }
-function onGlobeTap(c){$('#globeLabel').textContent='📍 '+c.name+' — '+(c.temp!=null?T(c.temp):'');showCity(c)}
+/* ---------- Everything panel ---------- */
+function showEverything(f){
+  current=f.city;lastFacts=f;
+  MEM.lastCity=f.city;saveMem();
+  G.pts=[{...f.city,_color:'#ffd60a',_glow:'rgba(255,214,10,.35)'}];
+  $('#globeLabel').textContent='📍 '+f.city.name+(f.city.country?', '+f.city.country:'')+' — only your searched city is shown';
+  flyTo(f.city.lat,f.city.lon);
+  let c=f.w.current,d=f.w.daily,h=f.w.hourly;
+  let nowIdx=Math.max(0,h.time.findIndex(t=>t>=c.time.slice(0,13)));
+  let hours=h.time.slice(nowIdx,nowIdx+48).map((t,i)=>{let j=nowIdx+i;
+    return `<div class="hour"><div class="muted small">${t.slice(5,10)}<br>${t.slice(11,16)}</div><div>${(WMO[h.weather_code[j]]||'').split(' ')[0]}</div><b>${T(h.temperature_2m[j])}</b><div class="muted small">💧${h.precipitation_probability[j]??'—'}%</div></div>`}).join('');
+  let days=d.time.map((t,i)=>`<div class="day"><span><b>${new Date(t+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b></span>
+    <span>${WMO[d.weather_code[i]]||''}</span><span>💧 ${d.precipitation_probability_max[i]??'—'}% · ${d.precipitation_sum[i]}mm</span>
+    <span>☀️ UV ${d.uv_index_max[i]??'—'}</span><b>${T(d.temperature_2m_min[i])} – ${T(d.temperature_2m_max[i])}</b></div>`).join('');
+  let aqi=f.aq?f.aq.us_aqi:null;
+  let aqiLabel=aqi==null?'—':aqi<=50?'Good 🟢':aqi<=100?'Moderate 🟡':aqi<=150?'Unhealthy for sensitive 🟠':aqi<=200?'Unhealthy 🔴':'Very unhealthy 🟣';
+  let m=(label,val)=>`<div class="metric"><span>${label}</span><b>${val}</b></div>`;
+  let el=$('#everything');el.style.display='block';
+  el.innerHTML=`<h2 style="margin:2px 0">${flag(f.city.cc)} ${esc(f.city.name)}${f.city.admin?', '+esc(f.city.admin):''}${f.city.country?', '+esc(f.city.country):''}</h2>
+  <div class="muted small">${f.city.lat.toFixed(3)}°, ${f.city.lon.toFixed(3)}° · ${esc(f.w.timezone)} · elevation ${f.w.elevation??'—'} m${f.city.pop?' · population '+f.city.pop.toLocaleString():''} · updated ${esc(c.time.replace('T',' '))}</div>
+  <div style="font-size:64px;font-weight:800;line-height:1.1">${T(c.temperature_2m)} <span style="font-size:24px">${WMO[c.weather_code]||''} ${c.is_day?'☀️ day':'🌙 night'}</span></div>
+  <div class="metrics">
+  ${m('Feels like',T(c.apparent_temperature))}${m('Humidity',c.relative_humidity_2m+'%')}
+  ${m('Wind',Math.round(c.wind_speed_10m)+' km/h '+compass(c.wind_direction_10m))}${m('Gusts',Math.round(c.wind_gusts_10m)+' km/h')}
+  ${m('Precipitation now',c.precipitation+' mm')}${m('Rain / showers / snow',c.rain+' / '+c.showers+' / '+c.snowfall+' mm')}
+  ${m('Cloud cover',c.cloud_cover+'%')}${m('Pressure',Math.round(c.pressure_msl)+' hPa')}
+  ${m('Visibility',h.visibility[nowIdx]!=null?Math.round(h.visibility[nowIdx]/1000)+' km':'—')}${m('UV index',h.uv_index[nowIdx]??'—')}
+  ${m('Air quality (US AQI)',aqi==null?'—':aqi+' · '+aqiLabel)}${m('PM2.5 / PM10',f.aq?f.aq.pm2_5+' / '+f.aq.pm10+' µg/m³':'—')}
+  ${m('Sunrise',d.sunrise[0].slice(11,16))}${m('Sunset',d.sunset[0].slice(11,16))}
+  ${m('Today range',T(d.temperature_2m_min[0])+' – '+T(d.temperature_2m_max[0]))}${m('Rain chance today',(d.precipitation_probability_max[0]??'—')+'%')}
+  </div>
+  <h3 style="margin:18px 0 8px">Next 48 hours</h3><div class="hourly">${hours}</div>
+  <h3 style="margin:18px 0 4px">16-day forecast</h3>${days}`;
+  $('#status').textContent='Showing everything for '+f.city.name+' — ask the agent about it below.';
+}
+async function selectCity(city){
+  $('#status').textContent='🔎 Finder Agent: fetching everything for '+city.name+'…';
+  $('#suggest').style.display='none';
+  try{showEverything(await finderWeather(city))}
+  catch(e){$('#status').textContent='Weather fetch failed — try again.'}
+}
+/* search autocomplete over millions of places */
+let deb;
+$('#q').addEventListener('input',e=>{
+  clearTimeout(deb);let q=e.target.value.trim();
+  if(q.length<2){$('#suggest').style.display='none';return}
+  deb=setTimeout(async()=>{
+    try{let res=await finderSearch(q,8);
+      let box=$('#suggest');
+      box.innerHTML=res.map((r,i)=>`<button data-i="${i}">${flag(r.cc)} <b>${esc(r.name)}</b> <span class="muted">${esc(r.admin)}${r.admin?', ':''}${esc(r.country)}${r.pop?' · pop '+r.pop.toLocaleString():''}</span></button>`).join('')
+        ||'<button disabled>No places found</button>';
+      box.style.display='block';
+      box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{$('#q').value=res[+b.dataset.i].name;selectCity(res[+b.dataset.i])});
+    }catch(err){}
+  },300);
+});
+$('#q').addEventListener('keydown',async e=>{
+  if(e.key!=='Enter')return;
+  let res=await finderSearch(e.target.value.trim(),1);
+  if(res[0])selectCity(res[0]);else $('#status').textContent='City not found — check spelling.';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchBox'))$('#suggest').style.display='none'});
+function onGlobeTap(c){if(lastFacts)document.querySelector('#everything').scrollIntoView({behavior:'smooth'})}
 function teleportGlobe(){
-  if(!cities.length)return;
-  let c=cities[Math.floor(Math.random()*cities.length)];
+  if(!current){$('#status').textContent='Search a city first — then Teleport flies to it.';$('#q').focus();return}
   document.querySelector('#globe').scrollIntoView({behavior:'smooth',block:'center'});
-  $('#globeLabel').textContent='⚡ Teleporting to '+c.name+'…';
-  flyTo(c.lat,c.lon,()=>showCity(c));
+  flyTo(current.lat,current.lon);
 }
-async function search(){
-  let q=$('#q').value.trim();if(!q)return;
-  $('#status').textContent='Searching for '+q+'…';
+/* ---------- Chat + Judge ---------- */
+function addMsg(who,text,cls){
+  let d=document.createElement('div');d.className='msg '+cls;
+  d.innerHTML=`<span class="who">${esc(who)}</span>${esc(text)}`;
+  $('#chat').appendChild(d);$('#chat').scrollTop=$('#chat').scrollHeight;return d;
+}
+function ruleJudge(q,f){
+  let c=f.w.current,d=f.w.daily,low=q.toLowerCase();
+  let dayIdx=/tomorrow/.test(low)?1:0;
+  let rainP=d.precipitation_probability_max[dayIdx]??0,rainMm=d.precipitation_sum[dayIdx]??0;
+  let hi=d.temperature_2m_max[dayIdx],lo=d.temperature_2m_min[dayIdx];
+  let verdicts=[];
+  if(/umbrella|rain/.test(low))verdicts.push(rainP>=50||rainMm>=2?`☂️ Yes, carry an umbrella in ${f.city.name} ${dayIdx?'tomorrow':'today'} — rain chance ${rainP}%, about ${rainMm}mm expected.`:`☂️ Probably no umbrella needed in ${f.city.name} ${dayIdx?'tomorrow':'today'} — rain chance only ${rainP}%.`);
+  if(/jacket|coat|wear|cold|hot/.test(low))verdicts.push(hi<5?`🧥 Heavy jacket weather: ${T(lo)}–${T(hi)}.` : hi<15?`🧥 Light-to-medium jacket: ${T(lo)}–${T(hi)}.` : hi<25?`👕 T-shirt with a light layer for evening: ${T(lo)}–${T(hi)}.`:`🩳 Shorts weather: ${T(lo)}–${T(hi)}. Stay hydrated.`);
+  if(/run|jog|walk|cycle|bike|outside|picnic|play/.test(low)){
+    let score=(rainP<30?2:rainP<60?1:0)+(hi>=8&&hi<=26?2:hi>=0&&hi<=32?1:0)+(c.wind_gusts_10m<40?1:0);
+    verdicts.push(score>=4?`🏃 Great conditions outside in ${f.city.name}: ${T(c.temperature_2m)}, ${WMO[c.weather_code]||''}, rain chance ${rainP}%.`:`🏃 Mixed conditions in ${f.city.name}: ${T(c.temperature_2m)}, rain chance ${rainP}%, gusts ${Math.round(c.wind_gusts_10m)} km/h — judge by your comfort.`);
+  }
+  if(/best day|weekend|this week/.test(low)){
+    let best=0,bestScore=-1;
+    d.time.slice(0,7).forEach((t,i)=>{let s=(100-(d.precipitation_probability_max[i]??50))-Math.abs(d.temperature_2m_max[i]-22)*2;if(s>bestScore){bestScore=s;best=i}});
+    verdicts.push(`📅 Best day in the next week for ${f.city.name}: ${new Date(d.time[best]+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})} — ${WMO[d.weather_code[best]]||''}, ${T(d.temperature_2m_min[best])}–${T(d.temperature_2m_max[best])}, rain chance ${d.precipitation_probability_max[best]??'—'}%.`);
+  }
+  if(!verdicts.length)verdicts.push(`Right now in ${f.city.name}: ${T(c.temperature_2m)} (feels ${T(c.apparent_temperature)}), ${WMO[c.weather_code]||''}, humidity ${c.relative_humidity_2m}%, wind ${Math.round(c.wind_speed_10m)} km/h. Today ${T(d.temperature_2m_min[0])}–${T(d.temperature_2m_max[0])}, rain chance ${d.precipitation_probability_max[0]??'—'}%.`);
+  if(MEM.notes.length)verdicts.push('🧠 Keeping in mind: '+MEM.notes.slice(-2).join('; ')+'.');
+  return verdicts.join('\n');
+}
+async function llmJudge(q,facts){
+  let prompt=`You are the Judge in a weather agent app. Answer the user's question in 2-4 short, friendly sentences using ONLY these live weather facts. Give a clear verdict first. Use ${MEM.unit==='C'?'Celsius':'Fahrenheit'} (convert if needed). Do not invent data.\nFacts: ${facts}\nQuestion: ${q}`;
+  let ctrl=new AbortController();let timer=setTimeout(()=>ctrl.abort(),20000);
   try{
-    let d=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json')).json();
-    let r=d.results&&d.results[0];
-    if(!r){$('#status').textContent='City not found — check the spelling.';return}
-    $('#status').textContent='Found '+r.name+', '+(r.country||'');
-    showCity({name:r.name,lat:r.latitude,lon:r.longitude,country:r.country});
-  }catch(e){$('#status').textContent='Search failed — try again.'}
+    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai',{signal:ctrl.signal});
+    if(!r.ok)throw 0;
+    let t=(await r.text()).trim();
+    if(t.length<10||t.length>1200)throw 0;
+    return t;
+  }finally{clearTimeout(timer)}
 }
-$('#go').onclick=search;
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
-$('#unit').onclick=()=>{unit=unit==='C'?'F':'C';render();loadWorld()};
-$('#nearMe').onclick=()=>{
-  if(!navigator.geolocation)return;
-  navigator.geolocation.getCurrentPosition(p=>showCity({name:'Your location',lat:p.coords.latitude,lon:p.coords.longitude,country:''}),
-  ()=>{$('#status').textContent='Location permission denied — search a city instead.'});
-};
+function parseCityFromQuestion(q){
+  let m=q.match(/\b(?:in|at|for|to)\s+([A-Za-zÀ-ÿ' .-]{2,40}?)(?:\s+(?:tomorrow|today|tonight|this|next|on|please)\b|[?.!,]|$)/i);
+  return m?m[1].trim():null;
+}
+async function askAgent(raw){
+  let q=raw.trim();if(!q)return;
+  addMsg('YOU',q,'user');
+  MEM.history.push(q);MEM.history=MEM.history.slice(-30);saveMem();
+  let low=q.toLowerCase();
+  /* Memory commands */
+  let homeM=q.match(/my home (?:is|city is)\s+(.+)/i);
+  if(homeM){
+    let res=await finderSearch(homeM[1].replace(/[?.!]$/,''),1);
+    if(res[0]){MEM.home=res[0];saveMem();addMsg('🧠 MEMORY AGENT',`Saved. Your home is ${res[0].name}, ${res[0].country}. Ask me “weather at home” anytime.`,'bot');selectCity(res[0]);return}
+  }
+  let remM=q.match(/remember(?: that)?\s+(.+)/i);
+  if(remM){MEM.notes.push(remM[1].replace(/[?.!]$/,''));MEM.notes=MEM.notes.slice(-20);saveMem();
+    addMsg('🧠 MEMORY AGENT','Remembered: “'+remM[1]+'”. Stored only in your browser.','bot');return}
+  if(/forget everything|clear memory/.test(low)){MEM={home:null,unit:MEM.unit,notes:[],history:[],lastCity:null};saveMem();
+    addMsg('🧠 MEMORY AGENT','Done — I forgot everything stored in this browser.','bot');return}
+  if(/what do you remember|my memory/.test(low)){showMemory();return}
+  if(/fahrenheit/.test(low)){MEM.unit='F';saveMem();addMsg('🧠 MEMORY AGENT','Switched to °F and remembered it.','bot');if(lastFacts)showEverything(lastFacts);return}
+  if(/celsius|centigrade/.test(low)){MEM.unit='C';saveMem();addMsg('🧠 MEMORY AGENT','Switched to °C and remembered it.','bot');if(lastFacts)showEverything(lastFacts);return}
+  /* Finder: which city? */
+  let thinking=addMsg('🔎 FINDER AGENT','Finding live weather…','bot');
+  try{
+    let city=null;
+    if(/\bhome\b/.test(low)&&MEM.home)city=MEM.home;
+    else{
+      let name=parseCityFromQuestion(q);
+      if(name){let res=await finderSearch(name,1);if(res[0])city=res[0]}
+    }
+    if(!city)city=current||MEM.lastCity||MEM.home;
+    if(!city){thinking.innerHTML='<span class="who">🔎 FINDER AGENT</span>Tell me a city — e.g. “weather in Delhi” — or search above. I can find millions of places.';
+      return}
+    let f=await finderWeather(city);
+    showEverything(f);
+    thinking.innerHTML='<span class="who">⚖️ JUDGE</span>Weighing the facts for '+esc(city.name)+'…';
+    let facts=factsText(f);
+    let answer,via;
+    try{answer=await llmJudge(q,facts);via='⚖️ JUDGE LLM · grounded in live data'}
+    catch(e){answer=ruleJudge(q,f);via='⚖️ JUDGE (built-in) · LLM busy, answered from live data'}
+    thinking.innerHTML=`<span class="who">${esc(via)}</span>${esc(answer)}`;
+    $('#chat').scrollTop=$('#chat').scrollHeight;
+  }catch(e){
+    thinking.innerHTML='<span class="who">🔎 FINDER AGENT</span>I could not fetch that just now — check the city name and try again.';
+  }
+}
+function showMemory(){
+  let txt='🧠 Memory (this browser only):\n'+
+  '• Home: '+(MEM.home?MEM.home.name+', '+MEM.home.country:'not set — say “my home is …”')+'\n'+
+  '• Units: °'+MEM.unit+'\n'+
+  '• Notes: '+(MEM.notes.length?MEM.notes.join('; '):'none — say “remember …”')+'\n'+
+  '• Last city: '+(MEM.lastCity?MEM.lastCity.name:'none')+'\n'+
+  '• Questions asked: '+MEM.history.length;
+  addMsg('🧠 MEMORY AGENT',txt,'bot');
+}
+$('#send').onclick=()=>{let v=$('#ask').value;$('#ask').value='';askAgent(v)};
+$('#ask').addEventListener('keydown',e=>{if(e.key==='Enter')$('#send').click()});
+$('#showMemory').onclick=showMemory;
+$('#clearMemory').onclick=()=>askAgent('forget everything');
+$('#unitBtn').onclick=()=>{MEM.unit=MEM.unit==='C'?'F':'C';saveMem();if(lastFacts)showEverything(lastFacts);
+  addMsg('🧠 MEMORY AGENT','Units switched to °'+MEM.unit+' and remembered.','bot')};
+const QUICK=['Should I carry an umbrella tomorrow?','What should I wear today?','Best day this week?','Good for a run outside?','Weather at home','My home is Toronto','Remember I hate rain'];
+$('#quick').innerHTML=QUICK.map(q=>`<button class="chip">${esc(q)}</button>`).join('');
+document.querySelectorAll('#quick .chip').forEach(b=>b.onclick=()=>askAgent(b.textContent));
+addMsg('🤖 WEATHER AGENT','Hi! Search any city above — millions of places, only yours shows on the globe — or ask me here. Try: “Should I carry an umbrella in Delhi tomorrow?”'+(MEM.home?' Welcome back — home is '+MEM.home.name+'.':''),'bot');
+if(MEM.lastCity)selectCity(MEM.lastCity);
 
 /* Real Earth globe */
 const LAND = [
@@ -260,5 +418,5 @@ ctx.fillStyle=s._color||'#ffd60a';ctx.beginPath();ctx.arc(x,y,1.9*dpr,0,7);ctx.f
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
 
-initGlobe();loadWorld();
+initGlobe();
 </script></body></html>
