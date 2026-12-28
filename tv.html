@@ -116,7 +116,7 @@ function filtered(){
 }
 function chips(){$('#chips').innerHTML=CATS.map(g=>`<button class="chip ${g===cat?'on':''}" data-g="${g}">${g}</button>`).join('');
   document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cat=b.dataset.g;shown=60;chips();render()})}
-function render(){
+function render(){if(typeof globePoints==='function'&&channels.length)globePoints();
   let list=filtered(),page=list.slice(0,shown);
   $('#status').textContent=list.length.toLocaleString()+' channels match · showing '+page.length;
   $('#grid').innerHTML=page.map(c=>`<article class="card ${current&&current.id===c.id?'playing':''}">
@@ -151,7 +151,7 @@ function play(c){
 }
 async function load(){
   try{
-    let d=await (await fetch('tv.json')).json();
+    let d=await (await fetch('tv.json?v=2')).json();
     channels=d.channels||[];
     let countries=[...new Set(channels.map(c=>c.country))].sort();
     $('#stChannels').textContent=channels.length.toLocaleString();

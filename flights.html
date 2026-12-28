@@ -89,7 +89,7 @@ async function load(force){
   lastFetch=now;
   $('#status').textContent='Loading live aircraft around '+center.name+'…';
   try{
-    let r=await fetch(`https://avioadsb.org/v1/point/${center.lat}/${center.lon}/150`);
+    let r=await fetch(`https://avioadsb.org/v1/point/${center.lat}/${center.lon}/100`);
     if(r.status===429)throw new Error('rate');
     let d=await r.json();
     planes=(d.ac||[]).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
@@ -100,7 +100,7 @@ async function load(force){
     $('#stHighest').textContent=air.length?Math.max(...air.map(p=>+p.alt_baro||0)).toLocaleString():'—';
     $('#stFastest').textContent=planes.length?Math.round(Math.max(...planes.map(p=>p.gs||0))):'—';
     $('#globeLabel').textContent=planes.length+' live planes mapped around '+center.name;
-    $('#status').textContent=planes.length+' aircraft within 150 nm of '+center.name+' · updated '+new Date().toLocaleTimeString()+' · auto-refresh ~30s';
+    $('#status').textContent=planes.length+' aircraft within 100 nm of '+center.name+' · updated '+new Date().toLocaleTimeString()+' · auto-refresh ~30s';
     render();
   }catch(e){$('#status').textContent=e.message==='rate'?'Free feed rate limit hit — wait ~30 seconds and refresh.':'Live flight feed unreachable right now — try Refresh.'}
 }
