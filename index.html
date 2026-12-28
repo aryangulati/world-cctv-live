@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WorldCCTV Live — Public CCTV Cameras Around the World</title>
+<meta name="description" content="Watch thousands of public CCTV traffic cameras live: London JamCams, Finland road cameras, Hong Kong traffic CCTV and live city video. Free, no sign-up.">
+<meta property="og:title" content="WorldCCTV Live"><meta property="og:description" content="Every public CCTV we can legally show. One live wall.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23000'/><circle cx='50' cy='50' r='18' fill='%23ff3b30'/><circle cx='50' cy='50' r='7' fill='white'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:#050507;color:#f5f5f7}
+a{color:#2997ff}button,input{font:inherit}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:rgba(5,5,7,.78);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:21px}.logo i{display:inline-block;width:11px;height:11px;background:#ff3b30;border-radius:50%;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}.muted{color:#a1a1a6}.small{font-size:13px}
+.hero{max-width:1180px;margin:auto;padding:44px 18px 18px;text-align:center}
+h1{font-size:clamp(42px,8vw,84px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
+.grad{background:linear-gradient(90deg,#fff,#8ecbff,#ff9f0a);-webkit-background-clip:text;color:transparent}
+.pill{display:inline-block;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;color:#d6d6da;background:#ffffff0d}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.stat{background:#121217;border:1px solid #ffffff1c;border-radius:18px;padding:14px 18px;min-width:132px}.stat b{font-size:26px;display:block}
+.controls{max-width:1180px;margin:auto;padding:8px 18px;position:sticky;top:57px;z-index:15;background:linear-gradient(#050507 82%,transparent)}
+.search{width:100%;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:17px;outline:none}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip,.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}
+.chip.on,.btn.primary{background:#f5f5f7;color:#000;font-weight:700}.btn.red{background:#ff3b30;border-color:#ff3b30;font-weight:700}
+.feature{max-width:1180px;margin:8px auto;padding:0 18px}.featureBox{border-radius:26px;overflow:hidden;background:#111;border:1px solid #ffffff22}
+.featureBox iframe{width:100%;aspect-ratio:16/7;border:0;display:block;background:#000}
+@media(max-width:700px){.featureBox iframe{aspect-ratio:16/10}}
+.cap{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grid{max-width:1180px;margin:auto;padding:14px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:#121218;border:1px solid #ffffff1c;border-radius:20px;overflow:hidden;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#ffffff44}
+.thumb{position:relative;aspect-ratio:16/10;background:#1c1c22}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.live{position:absolute;top:10px;left:10px;background:#ff3b30;color:white;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 8px;border-radius:7px}
+.src{position:absolute;bottom:10px;left:10px;background:#000a;padding:5px 8px;border-radius:7px;font-size:12px}
+.body{padding:13px}.body b{display:block;line-height:1.25;min-height:40px}.row{display:flex;gap:8px;margin-top:10px}.row button{flex:1;padding:9px;border-radius:11px;border:1px solid #ffffff26;background:#1d1d25;color:white;cursor:pointer}
+.center{text-align:center;padding:10px 18px 44px}
+.modal,.wall{position:fixed;inset:0;z-index:50;background:#000e;display:none;padding:18px;overflow:auto}.modal.open,.wall.open{display:block}
+.sheet{max-width:980px;margin:28px auto;background:#121218;border:1px solid #ffffff2a;border-radius:24px;overflow:hidden}
+.sheet img,.sheet video,.sheet iframe{width:100%;aspect-ratio:16/9;object-fit:cover;border:0;background:#000;display:block}
+.sheet .pad{padding:18px}.x{float:right}
+.wallGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;max-width:1400px;margin:auto}
+.wallGrid figure{margin:0;background:#111;border-radius:16px;overflow:hidden}.wallGrid img,.wallGrid iframe,.wallGrid video{width:100%;aspect-ratio:16/9;object-fit:cover;border:0;display:block}
+figcaption{padding:9px 11px;font-size:13px;color:#d6d6da}
+footer{max-width:1180px;margin:auto;padding:26px 18px 60px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:white;color:black;padding:11px 16px;border-radius:999px;font-weight:700;display:none;z-index:80}
+</style></head><body>
+<header class="top"><div class="logo"><i></i>WorldCCTV <span class="muted">Live</span></div><div class="small muted" id="clock"></div><button class="btn red" id="wallBtn">Live Wall · 0</button></header>
+
+<section class="hero">
+<span class="pill">● Public CCTV only · Free · No sign-up · No card</span>
+<h1>Every public CCTV.<br><span class="grad">One live wall.</span></h1>
+<p class="muted" style="font-size:19px;max-width:760px;margin:auto">Traffic and city cameras that governments publish for everyone — London, Finland, Hong Kong and live city video, refreshing in your browser. Private cameras are never included.</p>
+<div class="stats">
+<div class="stat"><b id="total">—</b><span class="muted small">cameras loaded</span></div>
+<div class="stat"><b id="countries">4</b><span class="muted small">live networks</span></div>
+<div class="stat"><b>24/7</b><span class="muted small">always on</span></div>
+<div class="stat"><b>$0</b><span class="muted small">free forever</span></div>
+</div>
+<button class="btn primary" id="teleport">🎲 Teleport me somewhere live</button>
+<button class="btn" id="refresh">↻ Refresh frames</button>
+</section>
+
+<section class="feature"><div class="featureBox">
+<iframe id="heroVideo" title="Times Square live" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube.com/embed/pv-2pVViNwc?autoplay=1&mute=1&rel=0&playsinline=1"></iframe>
+<div class="cap"><div><b>🔴 Times Square, New York — live video</b><div class="muted small">Featured city cam · stream by its original broadcaster</div></div>
+<div><button class="btn" data-yt="pv-2pVViNwc">Duffy Square</button> <button class="btn" data-yt="KHy_n-EMWY8">Crossroads</button> <button class="btn" data-yt="ZxCeWQ3Lcig">North 4K</button> <button class="btn" data-yt="VXo0VqVcbK4">Ball Drop Corner</button></div></div>
+</div></section>
+
+<div class="controls">
+<input class="search" id="q" placeholder="Search a place, road or camera…  e.g. Westminster, Helsinki, Kowloon">
+<div class="chips" id="chips"></div>
+<div class="small muted" id="status">Loading live camera networks…</div>
+</div>
+
+<main class="grid" id="grid"></main>
+<div class="center"><button class="btn primary" id="more">Load more cameras</button></div>
+
+<footer>
+<b style="color:white">How this works</b><br>
+WorldCCTV only shows cameras that public authorities or broadcasters publish for public viewing. It does not scan for, unlock, or list private CCTV. Frames refresh at each authority's own rate — Hong Kong about every 2 minutes, London JamCams every few minutes, Finland road cameras about every 10 minutes. Live video plays through the broadcaster's own player.<br><br>
+<b style="color:white">Sources &amp; credit</b><br>
+London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. ·
+Finland: Fintraffic / Digitraffic, CC BY 4.0. ·
+Hong Kong: Transport Department via DATA.GOV.HK. ·
+New York video: original YouTube broadcasters (EarthCam / AE Signage).<br><br>
+Know a public camera network we should add? <a href="https://github.com/aryangulati/world-cctv-live/issues/new" target="_blank" rel="noopener">Suggest it on GitHub</a>. Next packs planned: Ontario 511 and NYC DOT (both need their free developer agreement/key first), then more open-data cities.
+</footer>
+
+<div class="modal" id="modal"><div class="sheet"><div id="viewer"></div><div class="pad">
+<button class="btn x" id="close">✕ Close</button><h2 id="vTitle" style="margin:0 90px 6px 0"></h2><div class="muted" id="vMeta"></div>
+<div class="row" style="max-width:620px"><button id="vWall">＋ Add to Live Wall</button><button id="vFav">♡ Favourite</button><button id="vMap">Open map</button><button id="vShare">Share</button></div>
+<p class="small muted">Public camera published by its authority/broadcaster. This site does not control, record or store the camera.</p>
+</div></div></div>
+
+<div class="wall" id="wall"><div style="max-width:1400px;margin:auto"><button class="btn x" id="closeWall">✕ Close wall</button>
+<h2>🔴 Your Live Wall</h2><p class="muted">Up to 9 public cameras at once. Frames auto-refresh every 60 seconds.</p><div class="wallGrid" id="wallGrid"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let cams=[],filter='All',shown=60,current=null,stamp=Date.now();
+let wall=JSON.parse(localStorage.getItem('wcctv_wall')||'[]');
+let favs=new Set(JSON.parse(localStorage.getItem('wcctv_favs')||'[]'));
+const seed=[
+{id:'yt-pv',name:'Times Square — Duffy Square, New York',city:'New York',country:'Live Video',src:'YouTube live',yt:'pv-2pVViNwc',img:'https://i.ytimg.com/vi/pv-2pVViNwc/hqdefault.jpg',lat:40.758,lon:-73.9855},
+{id:'yt-kh',name:'Times Square — Crossroads, New York',city:'New York',country:'Live Video',src:'YouTube live',yt:'KHy_n-EMWY8',img:'https://i.ytimg.com/vi/KHy_n-EMWY8/hqdefault.jpg',lat:40.758,lon:-73.9855},
+{id:'yt-zx',name:'Times Square North 4K, New York',city:'New York',country:'Live Video',src:'YouTube live',yt:'ZxCeWQ3Lcig',img:'https://i.ytimg.com/vi/ZxCeWQ3Lcig/hqdefault.jpg',lat:40.759,lon:-73.984},
+{id:'yt-vx',name:'Times Square Ball Drop Corner, New York',city:'New York',country:'Live Video',src:'YouTube live',yt:'VXo0VqVcbK4',img:'https://i.ytimg.com/vi/VXo0VqVcbK4/hqdefault.jpg',lat:40.757,lon:-73.986},
+{id:'seed-london',name:'London JamCam',city:'London',country:'London',src:'TfL JamCams',img:'https://s3-eu-west-1.amazonaws.com/jamcams.tfl.gov.uk/00002.00865.jpg',lat:51.5,lon:-0.12},
+{id:'seed-fin',name:'Finland road camera',city:'Finland',country:'Finland',src:'Fintraffic',img:'https://weathercam.digitraffic.fi/C0150200.jpg',lat:60.39,lon:25.66},
+{id:'seed-hk',name:'Hong Kong traffic CCTV',city:'Hong Kong',country:'Hong Kong',src:'HK Transport Dept',img:'https://tdcctv.data.one.gov.hk/BC101F.JPG',lat:22.32,lon:114.17}
+];
+cams=[...seed];
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function imgUrl(c){return c.img+(c.img.includes('?')?'&':'?')+'t='+stamp}
+function filtered(){let q=$('#q').value.trim().toLowerCase();return cams.filter(c=>(filter==='All'||c.country===filter||(filter==='Favourites'&&favs.has(c.id)))&&(!q||(c.name+' '+c.city+' '+c.country+' '+c.src).toLowerCase().includes(q)))}
+function chips(){let names=['All','London','Finland','Hong Kong','Live Video','Favourites'];$('#chips').innerHTML=names.map(n=>`<button class="chip ${filter===n?'on':''}" data-f="${n}">${n}${n==='All'?' · '+cams.length.toLocaleString():''}</button>`).join('');
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;shown=60;render()})}
+function render(){chips();let list=filtered();$('#total').textContent=cams.length.toLocaleString();
+$('#status').textContent=list.length.toLocaleString()+' cameras match · showing '+Math.min(shown,list.length)+' · frames refresh automatically';
+$('#grid').innerHTML=list.slice(0,shown).map(c=>`<article class="card" data-open="${esc(c.id)}"><div class="thumb"><img loading="lazy" src="${esc(imgUrl(c))}" alt="${esc(c.name)}" onerror="this.closest('.card').style.display='none'"><span class="live">● LIVE</span><span class="src">${esc(c.src)}</span></div>
+<div class="body"><b>${esc(c.name)}</b><span class="muted small">${esc(c.city)} · ${esc(c.country)}</span>
+<div class="row"><button data-wall="${esc(c.id)}">＋ Wall</button><button data-fav="${esc(c.id)}">${favs.has(c.id)?'♥ Saved':'♡ Save'}</button></div></div></article>`).join('')||'<p class="muted">No cameras match. Try another search.</p>';
+document.querySelectorAll('[data-open]').forEach(e=>e.onclick=ev=>{if(ev.target.tagName!=='BUTTON')openCam(e.dataset.open)});
+document.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>addWall(b.dataset.wall));
+document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFav(b.dataset.fav));
+$('#wallBtn').textContent='Live Wall · '+wall.length}
+function save(){localStorage.setItem('wcctv_wall',JSON.stringify(wall));localStorage.setItem('wcctv_favs',JSON.stringify([...favs]))}
+function addWall(id){if(wall.includes(id))return toast('Already on your wall');if(wall.length>=9)return toast('Wall is full — 9 max');wall.push(id);save();render();toast('Added to Live Wall 🔴')}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);save();render();toast(favs.has(id)?'Saved to favourites':'Removed')}
+function openCam(id){current=cams.find(c=>c.id===id);if(!current)return;
+$('#viewer').innerHTML=current.yt?`<iframe allow="autoplay; encrypted-media" allowfullscreen src="https://www.youtube.com/embed/${current.yt}?autoplay=1&mute=1&rel=0"></iframe>`
+:current.video?`<video autoplay muted loop playsinline controls poster="${esc(imgUrl(current))}" src="${esc(current.video)}"></video>`
+:`<img id="vImg" src="${esc(imgUrl(current))}" alt="">`;
+$('#vTitle').textContent=current.name;$('#vMeta').textContent=current.city+' · '+current.country+' · '+current.src+' · public camera';
+$('#modal').classList.add('open');window.scrollTo(0,0)}
+$('#close').onclick=()=>{$('#modal').classList.remove('open');$('#viewer').innerHTML=''};
+$('#vWall').onclick=()=>current&&addWall(current.id);$('#vFav').onclick=()=>current&&toggleFav(current.id);
+$('#vMap').onclick=()=>current&&window.open('https://www.openstreetmap.org/?mlat='+current.lat+'&mlon='+current.lon+'#map=15/'+current.lat+'/'+current.lon,'_blank');
+$('#vShare').onclick=async()=>{let u=location.href;try{await navigator.share({title:current.name,text:'Watch this public CCTV live',url:u})}catch(e){await navigator.clipboard.writeText(u);toast('Link copied')}};
+$('#more').onclick=()=>{shown+=60;render()};
+$('#q').oninput=()=>{shown=60;render()};
+$('#refresh').onclick=()=>{stamp=Date.now();render();toast('Frames refreshed')};
+$('#teleport').onclick=()=>{let l=filtered();if(l.length)openCam(l[Math.floor(Math.random()*l.length)].id)};
+document.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>{$('#heroVideo').src='https://www.youtube.com/embed/'+b.dataset.yt+'?autoplay=1&mute=1&rel=0&playsinline=1'});
+$('#wallBtn').onclick=()=>{let items=wall.map(id=>cams.find(c=>c.id===id)).filter(Boolean);
+$('#wallGrid').innerHTML=items.length?items.map(c=>`<figure>${c.yt?`<iframe allow="autoplay" src="https://www.youtube.com/embed/${c.yt}?autoplay=1&mute=1&rel=0"></iframe>`:c.video?`<video autoplay muted loop playsinline src="${esc(c.video)}"></video>`:`<img src="${esc(imgUrl(c))}">`}<figcaption>● ${esc(c.name)} <button class="btn" style="float:right;padding:4px 10px" data-rm="${esc(c.id)}">Remove</button></figcaption></figure>`).join(''):'<p class="muted">Your wall is empty. Tap ＋ Wall on any camera.</p>';
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{wall=wall.filter(x=>x!==b.dataset.rm);save();$('#wallBtn').click();render()});
+$('#wall').classList.add('open')};
+$('#closeWall').onclick=()=>$('#wall').classList.remove('open');
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'})+' local'},1000);
+setInterval(()=>{stamp=Date.now();document.querySelectorAll('.thumb img').forEach(i=>{try{let u=new URL(i.src);u.searchParams.set('t',stamp);i.src=u.href}catch(e){}});
+let v=$('#vImg');if(v&&current)v.src=imgUrl(current)},60000);
+
+async function loadLondon(){let r=await fetch('https://api.tfl.gov.uk/Place/Type/JamCam');if(!r.ok)throw 0;let d=await r.json();
+return d.map(c=>{let p={};(c.additionalProperties||[]).forEach(x=>p[x.key]=x.value);
+return{id:'london-'+c.id,name:c.commonName||'London JamCam',city:'London',country:'London',src:'TfL JamCams',img:p.imageUrl,video:p.videoUrl,lat:c.lat,lon:c.lon,ok:p.available!=='false'}}).filter(c=>c.img&&c.ok)}
+async function loadFinland(){let r=await fetch('https://tie.digitraffic.fi/api/weathercam/v1/stations',{headers:{'Digitraffic-User':'WorldCCTV/1.0'}});if(!r.ok)throw 0;let d=await r.json();
+let out=[];(d.features||[]).forEach(f=>{let p=f.properties||{},coords=(f.geometry||{}).coordinates||[];
+(p.presets||[]).filter(x=>x.inCollection!==false).slice(0,1).forEach(x=>out.push({id:'fin-'+x.id,
+name:(p.name||p.roadAddress&&p.roadAddress.roadNumber&&('Road '+p.roadAddress.roadNumber)||'Finland road camera')+' · '+x.id,
+city:p.municipality||'Finland',country:'Finland',src:'Fintraffic',img:x.imageUrl||('https://weathercam.digitraffic.fi/'+x.id+'.jpg'),lat:coords[1],lon:coords[0]}))});return out}
+async function loadHK(){let r=await fetch('https://static.data.gov.hk/td/traffic-snapshot-images/code/Traffic_Camera_Locations_En.xml');if(!r.ok)throw 0;
+let xml=new DOMParser().parseFromString(await r.text(),'text/xml'),out=[];
+xml.querySelectorAll('*').forEach(n=>{let kids=[...n.children];if(kids.length<2)return;let m={};
+kids.forEach(k=>m[k.tagName.toLowerCase()]=k.textContent.trim());
+let key=m.key||m.camera_id||m.id||m.image_name||m.imagename;if(!key||!/^[A-Za-z0-9_-]+$/.test(key))return;
+out.push({id:'hk-'+key,name:m.description||m.location||m.name||('Hong Kong CCTV '+key),city:m.district||'Hong Kong',country:'Hong Kong',src:'HK Transport Dept',
+img:'https://tdcctv.data.one.gov.hk/'+key.replace(/\.jpg$/i,'')+'.JPG',lat:parseFloat(m.latitude||m.lat)||22.32,lon:parseFloat(m.longitude||m.long||m.lon)||114.17})});
+return [...new Map(out.map(c=>[c.id,c])).values()]}
+async function loadAll(){render();let jobs=[['London',loadLondon],['Finland',loadFinland],['Hong Kong',loadHK]],done=[];
+for(let[name,fn]of jobs){try{let list=await fn();if(list.length){cams=cams.filter(c=>c.country!==name).concat(list);done.push(name+' '+list.length.toLocaleString());render()}}catch(e){done.push(name+' offline right now')}}
+$('#status').textContent='Live networks: '+done.join(' · ')+' · '+cams.length.toLocaleString()+' public cameras loaded';render()}
+loadAll();
+</script></body></html>
