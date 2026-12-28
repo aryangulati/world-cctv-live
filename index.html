@@ -80,7 +80,7 @@ WorldCCTV only shows cameras that public authorities or broadcasters publish for
 London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. ·
 Finland: Fintraffic / Digitraffic, CC BY 4.0. ·
 Hong Kong: Transport Department via DATA.GOV.HK. ·
-Canada: Ontario 511 (Open Government Licence – Ontario) and DriveBC (Open Government Licence – British Columbia). USA: Caltrans CWWP2 and City of Austin open data. Singapore: LTA via data.gov.sg (Singapore Open Data Licence). New York & India video: original YouTube broadcasters.<br><br>
+Canada: DriveBC (Open Government Licence – British Columbia); camera list snapshot, images live from DriveBC. Ontario 511 now needs a developer key, so it is not included yet. USA: Caltrans CWWP2 and City of Austin open data. Singapore: LTA via data.gov.sg (Singapore Open Data Licence). New York & India video: original YouTube broadcasters.<br><br>
 Know a public camera network we should add? <a href="https://github.com/aryangulati/world-cctv-live/issues/new" target="_blank" rel="noopener">Suggest it on GitHub</a>. India note: India has huge CCTV networks, but very few public live feeds and no national open live-camera API found — indexes list only about 8–49 public cams, so India starts with verified live video and grows as public feeds are found. Next packs: more US states, Taiwan, Ireland, Iceland and other open-data countries; NYC DOT needs its free developer agreement first.
 </footer>
 
@@ -114,7 +114,7 @@ function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setT
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function imgUrl(c){return c.img+(c.img.includes('?')?'&':'?')+'t='+stamp}
 function filtered(){let q=$('#q').value.trim().toLowerCase();return cams.filter(c=>(filter==='All'||c.country===filter||(filter==='Favourites'&&favs.has(c.id)))&&(!q||(c.name+' '+c.city+' '+c.country+' '+c.src).toLowerCase().includes(q)))}
-function chips(){let names=['All',...new Set(cams.map(c=>c.country))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));names.push('Favourites');$('#countries').textContent=new Set(cams.map(c=>c.country)).size;$('#chips').innerHTML=names.map(n=>`<button class="chip ${filter===n?'on':''}" data-f="${n}">${n}${n==='All'?' · '+cams.length.toLocaleString():''}</button>`).join('');
+function chips(){if(typeof globePoints==='function')globePoints();let names=['All',...new Set(cams.map(c=>c.country))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));names.push('Favourites');$('#countries').textContent=new Set(cams.map(c=>c.country)).size;$('#chips').innerHTML=names.map(n=>`<button class="chip ${filter===n?'on':''}" data-f="${n}">${n}${n==='All'?' · '+cams.length.toLocaleString():''}</button>`).join('');
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;shown=60;render()})}
 function render(){chips();let list=filtered();$('#total').textContent=cams.length.toLocaleString();
 $('#status').textContent=list.length.toLocaleString()+' cameras match · showing '+Math.min(shown,list.length)+' · frames refresh automatically';
@@ -169,11 +169,7 @@ out.push({id:'hk-'+key,name:m.description||m.location||m.name||('Hong Kong CCTV 
 img:'https://tdcctv.data.one.gov.hk/'+key.replace(/\.jpg$/i,'')+'.JPG',lat:parseFloat(m.latitude||m.lat)||22.32,lon:parseFloat(m.longitude||m.long||m.lon)||114.17})});
 return [...new Map(out.map(c=>[c.id,c])).values()]}
 
-async function loadOntario(){let r=await fetch('https://511on.ca/api/v2/get/cameras?format=json&lang=en');if(!r.ok)throw 0;let d=await r.json();let a=Array.isArray(d)?d:(d.Cameras||d.cameras||[]);
-return a.map(c=>{let v=(c.Views||c.views||[])[0]||{};return{id:'on-'+(c.Id||c.id),name:(c.Roadway||c.roadway||'Ontario highway')+' — '+(c.Location||c.location||'camera'),city:'Ontario',country:'Canada',src:'Ontario 511',img:v.Url||v.url||('https://511on.ca/map/Cctv/'+(v.Id||v.id)),lat:c.Latitude||c.latitude,lon:c.Longitude||c.longitude}}).filter(c=>c.img&&!String(c.img).endsWith('undefined'))}
-async function loadDriveBC(){let r=await fetch('https://www.drivebc.ca/api/webcams/');if(!r.ok)throw 0;let d=await r.json();let a=Array.isArray(d)?d:(d.results||d.webcams||[]);
-return a.map(c=>{let img=(c.links&&c.links.imageDisplay)||c.imageDisplay||('/images/'+c.id+'.jpg');if(img.startsWith('/'))img='https://www.drivebc.ca'+img;img=img.split('?')[0];
-let co=c.location&&c.location.coordinates;return{id:'bc-'+c.id,name:c.name||c.caption||'BC highway camera',city:c.region_name||c.region||'British Columbia',country:'Canada',src:'DriveBC',img,lat:co?co[1]:(c.latitude||49.2),lon:co?co[0]:(c.longitude||-123.1)}}).filter(c=>c.img)}
+async function loadDriveBC(){let r=await fetch('cameras-canada.json');if(!r.ok)throw 0;let d=await r.json();return d.cameras||[]}
 async function loadCaltrans(){let districts=[4,7,11,3];let all=await Promise.allSettled(districts.map(async n=>{let nn=String(n).padStart(2,'0');
 let r=await fetch('https://cwwp2.dot.ca.gov/data/d'+n+'/cctv/cctvStatusD'+nn+'.json');if(!r.ok)throw 0;let d=await r.json();
 return (d.data||[]).map(x=>x.cctv||x).filter(c=>String(c.inService)==='true'||c.inService===true).map(c=>({id:'ca-'+n+'-'+(c.index||c.location.locationName),name:c.location.locationName||'California highway camera',city:c.location.nearbyPlace||c.location.county||'California',country:'USA',src:'Caltrans',img:c.imageData&&c.imageData.static&&c.imageData.static.currentImageURL,lat:parseFloat(c.location.latitude),lon:parseFloat(c.location.longitude)}))}));
@@ -183,8 +179,80 @@ return d.filter(c=>!c.camera_status||/turned on|on/i.test(c.camera_status)).map(
 let loc=c.location||{};return{id:'atx-'+c.camera_id,name:c.location_name||'Austin traffic camera',city:'Austin, Texas',country:'USA',src:'City of Austin',img,lat:parseFloat(c.latitude||loc.latitude)||30.27,lon:parseFloat(c.longitude||loc.longitude)||-97.74}})}
 async function loadSingapore(){let r=await fetch('https://api.data.gov.sg/v1/transport/traffic-images');if(!r.ok)throw 0;let d=await r.json();
 return ((d.items||[])[0]?.cameras||[]).map(c=>({id:'sg-'+c.camera_id,name:'Singapore traffic camera '+c.camera_id,city:'Singapore',country:'Singapore',src:'LTA Singapore',img:c.image,lat:c.location?.latitude||1.35,lon:c.location?.longitude||103.82})).filter(c=>c.img)}
-async function loadAll(){render();let jobs=[['United Kingdom',loadLondon],['Canada — Ontario',loadOntario],['Canada — BC',loadDriveBC],['USA — California',loadCaltrans],['USA — Austin',loadAustin],['Finland',loadFinland],['Hong Kong',loadHK],['Singapore',loadSingapore]],done=[];
+const LAND = [
+  [[-168,66],[-140,70],[-125,71],[-110,68],[-95,69],[-85,66],[-80,62],[-78,58],[-65,50],[-55,47],[-65,44],[-70,42],[-74,40],[-76,35],[-80,32],[-81,26],[-84,30],[-89,30],[-94,29],[-97,26],[-97,22],[-94,18],[-90,21],[-87,21],[-88,16],[-83,9],[-79,9],[-83,15],[-90,14],[-95,16],[-102,18],[-105,20],[-110,24],[-114,29],[-118,34],[-123,38],[-124,46],[-130,54],[-140,60],[-155,60],[-165,60]],
+  [[-58,64],[-45,60],[-32,68],[-22,70],[-25,76],[-45,80],[-60,76],[-55,70]],
+  [[-79,9],[-72,12],[-64,10],[-52,5],[-44,-3],[-35,-8],[-39,-13],[-40,-22],[-48,-26],[-52,-33],[-58,-39],[-62,-41],[-65,-45],[-67,-50],[-68,-55],[-71,-54],[-74,-50],[-73,-44],[-72,-37],[-70,-30],[-70,-20],[-75,-15],[-79,-8],[-80,-4],[-80,1],[-77,4]],
+  [[-17,15],[-10,31],[0,36],[10,37],[20,32],[30,31],[33,27],[35,24],[38,20],[40,15],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[39,-18],[36,-22],[33,-27],[28,-33],[20,-35],[17,-32],[15,-27],[12,-18],[13,-12],[9,-1],[9,4],[4,6],[-3,5],[-8,5],[-13,8],[-17,12]],
+  [[-9,43],[-9,37],[-2,37],[3,42],[7,44],[10,44],[12,46],[18,40],[19,42],[23,36],[26,38],[30,36],[36,36],[42,38],[48,30],[50,26],[55,24],[58,23],[60,25],[66,25],[72,20],[76,10],[77,8],[80,13],[84,19],[88,22],[92,21],[94,17],[97,16],[100,8],[103,2],[104,9],[107,12],[109,15],[106,20],[110,20],[114,22],[118,25],[122,28],[121,32],[122,37],[126,38],[129,33],[132,33],[135,35],[138,36],[140,40],[142,45],[140,48],[142,52],[150,55],[156,52],[160,55],[162,60],[170,66],[178,65],[170,70],[150,70],[130,72],[110,74],[95,76],[80,73],[66,69],[50,68],[40,67],[32,70],[20,70],[12,65],[5,60],[5,58],[0,52],[-2,50],[-5,48],[-2,44]],
+  [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51]],
+  [[130,31],[133,34],[137,35],[140,36],[141,40],[142,44],[140,42],[139,38],[135,34],[131,33]],
+  [[95,5],[100,0],[105,-6],[110,-7],[115,-8],[120,-9],[125,-9],[130,-8],[136,-2],[141,-3],[146,-6],[150,-9],[145,-8],[138,-7],[132,-4],[125,-1],[119,-1],[113,1],[107,6],[100,7]],
+  [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[132,-32],[136,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[149,-20],[146,-19],[143,-15],[142,-11],[142,-14],[140,-18],[136,-15],[135,-12],[132,-11],[130,-13],[126,-14],[122,-17],[118,-20],[114,-21]],
+  [[167,-46],[171,-44],[174,-41],[176,-38],[178,-37],[175,-37],[173,-39],[169,-43],[166,-46]],
+];
+let G={rotY:-1.2,rotX:0.35,vel:0.0035,zoom:1,tz:1,fly:null,pts:[],screen:[],drag:false,moved:0};
+function isLand(lat,lon){if(lat<-63)return true;for(const poly of LAND){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)ins=!ins}if(ins)return true}return false}
+function globePoints(){let valid=cams.filter(c=>isFinite(c.lat)&&isFinite(c.lon));let step=Math.max(1,Math.floor(valid.length/900));G.pts=valid.filter((_,i)=>i%step===0);
+let el=document.querySelector('#globeLabel');if(el)el.textContent=G.pts.length?valid.length.toLocaleString()+' cameras mapped on the globe':'Loading camera dots…'}
+function globeZoom(f){G.tz=Math.max(1,Math.min(3,G.tz*f))}
+function globeReset(){G.tz=1;G.fly={y:-1.2,x:0.35}}
+function flyTo(lat,lon,done){let ty=-lon*Math.PI/180;while(ty-G.rotY>Math.PI)ty-=2*Math.PI;while(ty-G.rotY<-Math.PI)ty+=2*Math.PI;
+G.fly={y:ty,x:Math.max(-1,Math.min(1,lat*Math.PI/180)),done};G.tz=1.7}
+function initGlobe(){let cv=document.querySelector('#globe');if(!cv)return;let ctx=cv.getContext('2d');
+let dots=[],N=2400,GA=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){let y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=GA*i,x=Math.cos(th)*r,z=Math.sin(th)*r;
+dots.push([x,y,z,isLand(Math.asin(y)*180/Math.PI,Math.atan2(x,z)*180/Math.PI)])}
+let pointers=new Map(),pinch=0,lastX=0,lastY=0;
+cv.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);G.drag=true;G.moved=0;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);
+if(pointers.size===2){let[a,b]=[...pointers.values()];let d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)globeZoom(d/pinch);pinch=d;G.moved=99;return}
+if(G.drag){let dx=e.clientX-lastX,dy=e.clientY-lastY;G.moved+=Math.abs(dx)+Math.abs(dy);G.rotY+=dx*0.008;G.rotX=Math.max(-1.1,Math.min(1.1,G.rotX+dy*0.005));G.vel=dx*0.0006;G.fly=null;lastX=e.clientX;lastY=e.clientY}});
+let end=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=0;
+if(G.drag&&G.moved<6){let r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*(cv.width/r.width),my=(e.clientY-r.top)*(cv.height/r.height);
+let best=null,bd=26*(window.devicePixelRatio||1);for(let p of G.screen){let d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=p[2]}}
+if(best){document.querySelector('#globeLabel').textContent='📍 '+best.name+' — '+best.country;openCam(best.id)}}
+G.drag=false};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();globeZoom(e.deltaY<0?1.12:0.89)},{passive:false});
+function frame(now){let size=cv.clientWidth||320,dpr=Math.min(2,devicePixelRatio||1);
+if(cv.width!==Math.round(size*dpr)){cv.width=size*dpr;cv.height=size*dpr}
+let R=size*0.42*dpr,cx=cv.width/2,cy=cv.height/2;
+G.zoom+=(G.tz-G.zoom)*0.08;
+if(G.fly){G.rotY+=(G.fly.y-G.rotY)*0.045;G.rotX+=(G.fly.x-G.rotX)*0.045;
+if(Math.abs(G.fly.y-G.rotY)<0.01&&Math.abs(G.fly.x-G.rotX)<0.01){let d=G.fly.done;G.fly=null;if(d)d()}}
+else if(!G.drag){G.rotY+=G.vel/G.zoom;G.vel+=(0.0035-G.vel)*0.01}
+ctx.clearRect(0,0,cv.width,cv.height);
+let glow=ctx.createRadialGradient(cx,cy,R*0.2,cx,cy,R*1.3);glow.addColorStop(0,'rgba(0,160,255,.30)');glow.addColorStop(0.75,'rgba(0,212,255,.10)');glow.addColorStop(1,'rgba(0,212,255,0)');
+ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*G.zoom*1.3,0,7);ctx.fill();
+let ocean=ctx.createRadialGradient(cx-R*0.35,cy-R*0.35,R*0.1,cx,cy,R*G.zoom);
+ocean.addColorStop(0,'#123a6e');ocean.addColorStop(0.7,'#0a1f42');ocean.addColorStop(1,'#050d22');
+ctx.fillStyle=ocean;ctx.beginPath();ctx.arc(cx,cy,R*G.zoom,0,7);ctx.fill();
+ctx.strokeStyle='rgba(120,200,255,.5)';ctx.lineWidth=1.2*dpr;ctx.stroke();
+let cy1=Math.cos(G.rotY),sy1=Math.sin(G.rotY),cx1=Math.cos(G.rotX),sx1=Math.sin(G.rotX);
+let proj=(lat,lon)=>{let la=lat*Math.PI/180,lo=lon*Math.PI/180;
+let x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+let x1=x*cy1+z*sy1,z1=-x*sy1+z*cy1,y2=y*cx1-z1*sx1,z2=y*sx1+z1*cx1;
+return[cx+x1*R*G.zoom,cy-y2*R*G.zoom,z2]};
+ctx.strokeStyle='rgba(120,180,255,.14)';ctx.lineWidth=dpr;
+for(let lon=-180;lon<180;lon+=30){ctx.beginPath();for(let lat=-90;lat<=90;lat+=6){let[x,y,z]=proj(lat,lon);z>-0.15?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let lon=-180;lon<=180;lon+=6){let[x,y,z]=proj(lat,lon);z>-0.15?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+for(let[x,y,z,land]of dots){let x1=x*cy1+z*sy1,z1=-x*sy1+z*cy1,y2=y*cx1-z1*sx1,z2=y*sx1+z1*cx1;if(z2<0.02)continue;
+ctx.fillStyle=land?`rgba(46,230,168,${0.25+z2*0.75})`:`rgba(0,150,255,${0.05+z2*0.22})`;
+ctx.beginPath();ctx.arc(cx+x1*R*G.zoom,cy-y2*R*G.zoom,(land?0.9+z2*1.5:0.6+z2*0.9)*dpr*Math.sqrt(G.zoom),0,7);ctx.fill()}
+ctx.strokeStyle='rgba(120,255,210,.55)';ctx.lineWidth=1.1*dpr;
+for(let poly of LAND){ctx.beginPath();let pen=false;for(let[lon,lat]of[...poly,poly[0]]){let[x,y,z]=proj(lat,lon);
+if(z>0.03){pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}else pen=false}ctx.stroke()}
+G.screen=[];
+for(let c of G.pts){let[x,y,z]=proj(c.lat,c.lon);if(z<0.08)continue;G.screen.push([x,y,c]);
+let pulse=1+Math.sin(now/450+c.lat)*0.3;
+ctx.fillStyle='rgba(255,45,85,.28)';ctx.beginPath();ctx.arc(x,y,5*pulse*dpr,0,7);ctx.fill();
+ctx.fillStyle='#ff2d55';ctx.beginPath();ctx.arc(x,y,1.9*dpr,0,7);ctx.fill()}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)}
+
+async function loadAll(){render();let jobs=[['United Kingdom',loadLondon],['Canada — BC',loadDriveBC],['USA — California',loadCaltrans],['USA — Austin',loadAustin],['Finland',loadFinland],['Hong Kong',loadHK],['Singapore',loadSingapore]],done=[];
 for(let[name,fn]of jobs){try{let list=await fn();if(list.length){cams=cams.filter(c=>!(list[0]&&c.src===list[0].src)&&c.id!=='seed-london'&&c.id!=='seed-fin'&&c.id!=='seed-hk').concat(list);done.push(name+' '+list.length.toLocaleString());render()}}catch(e){done.push(name+' offline right now')}}
 $('#status').textContent='Live networks: '+done.join(' · ')+' · '+cams.length.toLocaleString()+' public cameras loaded';render()}
-loadAll();
+initGlobe();globePoints();loadAll();
 </script></body></html>
