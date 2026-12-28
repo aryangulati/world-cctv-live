@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ConnectWorld TV — Live TV & News From Every Country</title>
+<meta name="description" content="Watch live TV and news channels streaming free from all over the world. Part of ConnectWorld: see Earth live, hear Earth live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23000'/><circle cx='50' cy='50' r='18' fill='%23ff9f0a'/><circle cx='50' cy='50' r='7' fill='white'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;background:#050507;color:#f5f5f7}
+a{color:#2997ff}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(20px);background:rgba(5,5,7,.82);border-bottom:1px solid #ffffff1c;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:21px;color:#f5f5f7;text-decoration:none}.logo i{display:inline-block;width:11px;height:11px;background:#ff9f0a;border-radius:50%;margin-right:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}.muted{color:#a1a1a6}.small{font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:600}.nav a.on{background:#f5f5f7;color:#000}
+.hero{max-width:1180px;margin:auto;padding:40px 18px 8px;text-align:center}
+h1{font-size:clamp(38px,8vw,76px);line-height:.95;letter-spacing:-.055em;margin:10px 0}
+.grad{background:linear-gradient(90deg,#fff,#ffc46b,#ff453a);-webkit-background-clip:text;color:transparent}
+.pill{display:inline-block;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;color:#d6d6da;background:#ffffff0d}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.stat{background:#121217;border:1px solid #ffffff1c;border-radius:18px;padding:14px 18px;min-width:132px}.stat b{font-size:26px;display:block}
+.stage{max-width:980px;margin:8px auto;padding:0 18px}
+.stageBox{border-radius:26px;overflow:hidden;background:#000;border:1px solid #ffffff22}
+.stageBox video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.cap{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#121218}
+.controls{max-width:1180px;margin:auto;padding:10px 18px}
+.searchRow{display:flex;gap:10px;flex-wrap:wrap}.search{flex:2;min-width:220px;padding:15px 17px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white;font-size:17px;outline:none}
+select{flex:1;min-width:180px;padding:15px;border-radius:16px;border:1px solid #ffffff2a;background:#15151b;color:white}
+.chips{display:flex;gap:8px;overflow:auto;padding:12px 0}.chip{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:10px 15px;cursor:pointer;white-space:nowrap}.chip.on{background:#f5f5f7;color:#000;font-weight:700}
+.grid{max-width:1180px;margin:auto;padding:14px 18px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#121218;border:1px solid #ffffff1c;border-radius:20px;padding:16px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#ffffff44}.card.playing{border-color:#ff9f0a}
+.card b{display:block;line-height:1.25;min-height:40px}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;background:#ffffff14;border-radius:999px;padding:4px 8px;color:#d6d6da;text-transform:capitalize}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1;padding:11px;border-radius:11px;border:1px solid #ffffff26;background:#1d1d25;color:white;cursor:pointer;font-weight:700}
+.row .play{background:#ff9f0a;border-color:#ff9f0a;color:#1c1000}
+.center{text-align:center;padding:10px 18px 44px}.btn{border:1px solid #ffffff2a;background:#17171e;color:white;border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:700}.btn.primary{background:#f5f5f7;color:#000}
+footer{max-width:1180px;margin:auto;padding:26px 18px 50px;color:#a1a1a6;line-height:1.55;border-top:1px solid #ffffff1c}
+</style></head><body>
+<header class="top"><a class="logo" href="./"><i></i>ConnectWorld</a>
+<nav class="nav"><a href="./">📹 Cameras</a><a href="radio.html">📻 Radio</a><a class="on" href="tv.html">📺 TV</a></nav></header>
+
+<section class="hero">
+<span class="pill">● Live TV &amp; news · Free public streams · No sign-up</span>
+<h1>Watch Earth live.<br><span class="grad">Every channel. One screen.</span></h1>
+<p class="muted" style="font-size:19px;max-width:760px;margin:auto">News and TV channels streaming free right now from all over the world. Pick a country, tap watch.</p>
+<div class="stats">
+<div class="stat"><b id="stChannels">—</b><span class="muted small">channels</span></div>
+<div class="stat"><b id="stCountries">—</b><span class="muted small">countries</span></div>
+<div class="stat"><b id="stNews">—</b><span class="muted small">news channels</span></div>
+<div class="stat"><b>$0</b><span class="muted small">free forever</span></div>
+</div>
+<button class="btn primary" id="random">🎲 Surprise me — random channel</button>
+</section>
+
+<section class="stage"><div class="stageBox">
+<video id="video" controls playsinline poster=""></video>
+<div class="cap"><div><b id="nowName">Pick a channel below</b><div class="muted small" id="nowMeta">Streams play directly from each broadcaster</div></div>
+<div class="muted small" id="nowState"></div></div>
+</div></section>
+
+<div class="controls">
+<div class="searchRow">
+<input class="search" id="q" placeholder="Search a channel or country…  e.g. BBC, India, Al Jazeera, France">
+<select id="country"><option value="">🌍 All countries</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="small muted" id="status">Loading channels…</div>
+</div>
+
+<main class="grid" id="grid"></main>
+<div class="center"><button class="btn primary" id="more">Load more channels</button></div>
+
+<footer>
+<b style="color:white">How this works</b><br>
+ConnectWorld TV indexes free public streams that broadcasters publish openly, via the community <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> index. Video plays directly from each broadcaster's own server — this site does not host, record or rebroadcast any channel. Some channels are geo-restricted or offline at times; if one won't play, tap another.<br><br>
+<a href="./">📹 Cameras globe</a> · <a href="radio.html">📻 World radio</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+let channels=[],shown=60,cat='All',current=null,hls=null;
+let favs=new Set(JSON.parse(localStorage.getItem('cw_tv_favs')||'[]'));
+const CATS=['All','Favourites','News','General','Entertainment','Music','Sports','Movies','Documentary','Culture','Kids','Education'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function flag(cc){if(!cc||cc.length!==2)return'🌍';return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}
+function filtered(){
+  let q=$('#q').value.trim().toLowerCase(),country=$('#country').value;
+  return channels.filter(c=>{
+    if(country&&c.country!==country)return false;
+    if(cat==='Favourites'&&!favs.has(c.id))return false;
+    if(cat!=='All'&&cat!=='Favourites'&&!c.cats.includes(cat.toLowerCase()))return false;
+    if(q&&!(c.name+' '+c.country+' '+c.cats.join(' ')).toLowerCase().includes(q))return false;
+    return true});
+}
+function chips(){$('#chips').innerHTML=CATS.map(g=>`<button class="chip ${g===cat?'on':''}" data-g="${g}">${g}</button>`).join('');
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cat=b.dataset.g;shown=60;chips();render()})}
+function render(){
+  let list=filtered(),page=list.slice(0,shown);
+  $('#status').textContent=list.length.toLocaleString()+' channels match · showing '+page.length;
+  $('#grid').innerHTML=page.map(c=>`<article class="card ${current&&current.id===c.id?'playing':''}">
+    <b>${esc(c.name)}</b><span class="muted small">${flag(c.cc)} ${esc(c.country)}</span>
+    <div class="tags">${c.cats.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${c.quality?`<span class="tag">${esc(c.quality)}</span>`:''}</div>
+    <div class="row"><button class="play" data-play="${esc(c.id)}">▶ Watch live</button>
+    <button data-fav="${esc(c.id)}">${favs.has(c.id)?'♥ Saved':'♡ Save'}</button></div></article>`).join('')
+    ||'<p class="muted">No channels match. Try another country or category.</p>';
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(channels.find(c=>c.id===b.dataset.play)));
+  document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);
+    localStorage.setItem('cw_tv_favs',JSON.stringify([...favs]));render()});
+  $('#more').style.display=list.length>shown?'':'none';
+}
+function play(c){
+  if(!c)return;current=c;
+  let v=$('#video');
+  $('#nowName').textContent=c.name;
+  $('#nowMeta').textContent=flag(c.cc)+' '+c.country+' · '+c.cats.join(', ');
+  $('#nowState').textContent='connecting…';
+  document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'});
+  if(hls){hls.destroy();hls=null}
+  let fail=()=>{$('#nowState').textContent='⚠ This channel would not play here (offline or geo-restricted) — try another.'};
+  if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.src=c.url;v.play().then(()=>$('#nowState').textContent='🔴 live').catch(fail);
+  }else if(window.Hls&&Hls.isSupported()){
+    hls=new Hls({enableWorker:true});
+    hls.loadSource(c.url);hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().then(()=>$('#nowState').textContent='🔴 live').catch(fail)});
+    hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});
+  }else fail();
+  render();
+}
+async function load(){
+  try{
+    let d=await (await fetch('tv.json')).json();
+    channels=d.channels||[];
+    let countries=[...new Set(channels.map(c=>c.country))].sort();
+    $('#stChannels').textContent=channels.length.toLocaleString();
+    $('#stCountries').textContent=countries.length.toLocaleString();
+    $('#stNews').textContent=channels.filter(c=>c.cats.includes('news')).length.toLocaleString();
+    let sel=$('#country');
+    for(let name of countries){let c=channels.find(x=>x.country===name);
+      let o=document.createElement('option');o.value=name;
+      o.textContent=flag(c.cc)+' '+name+' ('+channels.filter(x=>x.country===name).length+')';sel.appendChild(o)}
+    render();
+  }catch(e){$('#status').textContent='Channel list failed to load — reload the page.'}
+}
+$('#more').onclick=()=>{shown+=60;render()};
+let deb;$('#q').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>{shown=60;render()},300)});
+$('#country').addEventListener('change',()=>{shown=60;render()});
+$('#random').onclick=()=>{let l=filtered();if(l.length)play(l[Math.floor(Math.random()*l.length)])};
+chips();load();
+</script></body></html>

@@ -1,6 +1,6 @@
 # ConnectWorld
 
-**See Earth live. Hear Earth live.** Two pages: 📹 Cameras (this page) and 📻 [Radio](radio.html) — live radio stations from all over the world via the Radio Browser directory, streams playing directly from each station.
+**See Earth live. Hear Earth live.** Three pages: 📹 Cameras (this page), 📻 [Radio](radio.html) and 📺 [TV](tv.html) — live radio stations from all over the world via the Radio Browser directory, streams playing directly from each station.
 
 **Live site:** https://aryangulati.github.io/world-cctv-live/
 
